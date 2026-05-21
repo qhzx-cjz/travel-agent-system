@@ -61,7 +61,6 @@ export function ChatPanel() {
           for (const line of lines) {
             if (!line.startsWith("data: ")) continue;
             const data = line.slice(6);
-
             if (data === "[DONE]") break;
 
             try {
@@ -101,7 +100,7 @@ export function ChatPanel() {
                 });
               }
             } catch {
-              // skip malformed JSON in stream
+              // ignore malformed
             }
           }
         }
@@ -121,9 +120,12 @@ export function ChatPanel() {
   );
 
   return (
-    <aside className="flex w-[360px] shrink-0 flex-col border-r bg-white">
-      <div className="border-b px-4 py-3">
-        <h2 className="text-sm font-semibold text-zinc-800">对话</h2>
+    <aside className="flex w-[360px] shrink-0 flex-col border-r border-[#e5e0d8] bg-white">
+      <div className="border-b border-[#e5e0d8] px-5 py-3.5">
+        <div className="flex items-center gap-2">
+          <div className="h-2 w-2 rounded-full bg-amber-400" />
+          <h2 className="text-sm font-semibold text-[#1a1a1a]">对话</h2>
+        </div>
       </div>
       <MessageList messages={messages} />
       <ChatInput onSend={handleSend} disabled={isStreaming} />
