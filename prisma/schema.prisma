@@ -1,0 +1,123 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  name         String?
+  image        String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  trips    TripPlan[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(uuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model TripPlan {
+  id          String       @id @default(uuid())
+  userId      String
+  title       String
+  destination String
+  startDate   String
+  endDate     String
+  totalDays   Int
+  budget      Float
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cards TravelCard[]
+  links CardLink[]
+
+  @@map("trip_plans")
+}
+
+model TravelCard {
+  id              String    @id @default(uuid())
+  tripPlanId      String
+  title           String
+  category        String    // transport | sightseeing | dining | accommodation | shopping | other
+  dayIndex        Int
+  daySpan         Int       @default(1)
+  startHour       Int
+  startMinute     Int       @default(0)
+  durationMinutes Int
+  location        String    @default("")
+  description     String    @default("")
+  cost            Float     @default(0)
+  notes           String    @default("")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  tripPlan     TripPlan   @relation(fields: [tripPlanId], references: [id], onDelete: Cascade)
+  outgoingLinks CardLink[] @relation("FromCard")
+  incomingLinks CardLink[] @relation("ToCard")
+
+  @@map("travel_cards")
+}
+
+model CardLink {
+  id         String @id @default(uuid())
+  tripPlanId String
+  fromCardId String
+  toCardId   String
+
+  tripPlan TripPlan   @relation(fields: [tripPlanId], references: [id], onDelete: Cascade)
+  fromCard TravelCard @relation("FromCard", fields: [fromCardId], references: [id], onDelete: Cascade)
+  toCard   TravelCard @relation("ToCard", fields: [toCardId], references: [id], onDelete: Cascade)
+
+  @@map("card_links")
+}
