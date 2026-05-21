@@ -1,0 +1,132 @@
+"use client";
+
+import { useCallback } from "react";
+import { useAppStore } from "@/lib/store";
+import type { ChatMessage } from "@/lib/types";
+import { MessageList } from "./MessageList";
+import { ChatInput } from "./ChatInput";
+
+export function ChatPanel() {
+  const messages = useAppStore((s) => s.messages);
+  const isStreaming = useAppStore((s) => s.isStreaming);
+  const addMessage = useAppStore((s) => s.addMessage);
+  const setStreaming = useAppStore((s) => s.setStreaming);
+  const setTrip = useAppStore((s) => s.setTrip);
+
+  const handleSend = useCallback(
+    async (text: string) => {
+      const userMsg: ChatMessage = {
+        id: crypto.randomUUID(),
+        role: "user",
+        content: text,
+        type: "text",
+        timestamp: Date.now(),
+      };
+      addMessage(userMsg);
+
+      const assistantMsgId = crypto.randomUUID();
+      const assistantMsg: ChatMessage = {
+        id: assistantMsgId,
+        role: "assistant",
+        content: "",
+        type: "text",
+        timestamp: Date.now(),
+      };
+      addMessage(assistantMsg);
+      setStreaming(true);
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text }),
+        });
+
+        if (!response.ok || !response.body) {
+          throw new Error("Request failed");
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() ?? "";
+
+          for (const line of lines) {
+            if (!line.startsWith("data: ")) continue;
+            const data = line.slice(6);
+
+            if (data === "[DONE]") break;
+
+            try {
+              const parsed = JSON.parse(data);
+
+              if (parsed.type === "text") {
+                useAppStore.setState((s) => ({
+                  messages: s.messages.map((m) =>
+                    m.id === assistantMsgId
+                      ? { ...m, content: m.content + parsed.content }
+                      : m,
+                  ),
+                }));
+              } else if (parsed.type === "param_card") {
+                useAppStore.setState((s) => ({
+                  messages: s.messages.map((m) =>
+                    m.id === assistantMsgId
+                      ? {
+                          ...m,
+                          type: "param_card",
+                          metadata: { extractedParams: parsed.params },
+                          content: m.content,
+                        }
+                      : m,
+                  ),
+                }));
+              } else if (parsed.type === "plan_data") {
+                setTrip({
+                  id: parsed.trip.id ?? crypto.randomUUID(),
+                  title: parsed.trip.title ?? "旅行计划",
+                  destination: parsed.trip.destination ?? "",
+                  startDate: parsed.trip.startDate ?? "",
+                  endDate: parsed.trip.endDate ?? "",
+                  budget: parsed.trip.budget ?? 0,
+                  cards: parsed.trip.cards ?? [],
+                  links: parsed.trip.links ?? [],
+                });
+              }
+            } catch {
+              // skip malformed JSON in stream
+            }
+          }
+        }
+      } catch {
+        useAppStore.setState((s) => ({
+          messages: s.messages.map((m) =>
+            m.id === assistantMsgId
+              ? { ...m, content: "抱歉，服务暂时不可用，请稍后再试。" }
+              : m,
+          ),
+        }));
+      } finally {
+        setStreaming(false);
+      }
+    },
+    [addMessage, setStreaming, setTrip],
+  );
+
+  return (
+    <aside className="flex w-[360px] shrink-0 flex-col border-r bg-white">
+      <div className="border-b px-4 py-3">
+        <h2 className="text-sm font-semibold text-zinc-800">对话</h2>
+      </div>
+      <MessageList messages={messages} />
+      <ChatInput onSend={handleSend} disabled={isStreaming} />
+    </aside>
+  );
+}
