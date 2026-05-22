@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import dayjs from "dayjs";
 import { timeToX, TIMELINE_DIMENSIONS } from "@/lib/utils/time";
+import { TimelineContext } from "@/lib/contexts/TimelineContext";
 
 interface CurrentTimeLineProps {
   date: string;
@@ -10,6 +11,7 @@ interface CurrentTimeLineProps {
 
 export function CurrentTimeLine({ date }: CurrentTimeLineProps) {
   const [now, setNow] = useState(() => dayjs());
+  const { hourWidth } = useContext(TimelineContext);
 
   useEffect(() => {
     const id = setInterval(() => setNow(dayjs()), 60_000);
@@ -25,7 +27,7 @@ export function CurrentTimeLine({ date }: CurrentTimeLineProps) {
     TIMELINE_DIMENSIONS.dayStartHour + TIMELINE_DIMENSIONS.dayHoursVisible;
   if (adjustedHour >= windowEnd) return null;
 
-  const x = timeToX(adjustedHour, minute);
+  const x = timeToX(adjustedHour, minute, hourWidth);
 
   return (
     <div

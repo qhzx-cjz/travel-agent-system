@@ -13,6 +13,8 @@ export function ChatPanel() {
   const addMessage = useAppStore((s) => s.addMessage);
   const setStreaming = useAppStore((s) => s.setStreaming);
   const setTrip = useAppStore((s) => s.setTrip);
+  const isChatCollapsed = useAppStore((s) => s.isChatCollapsed);
+  const toggleChat = useAppStore((s) => s.toggleChat);
 
   const lastUserMessageRef = useRef<string>("");
 
@@ -194,10 +196,35 @@ export function ChatPanel() {
     handleSend(lastText);
   }, [handleSend]);
 
+  if (isChatCollapsed) {
+    return (
+      <aside className="flex w-10 shrink-0 flex-col items-center border-r border-[#e5e0d8] bg-white py-3 transition-all duration-200">
+        <button
+          onClick={toggleChat}
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8b7355] hover:bg-amber-50 hover:text-amber-700"
+          title="展开对话面板"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M6 4l4 4-4 4" />
+          </svg>
+        </button>
+      </aside>
+    );
+  }
+
   return (
-    <aside className="flex w-[360px] shrink-0 flex-col border-r border-[#e5e0d8] bg-white">
-      <div className="border-b border-[#e5e0d8] px-2 py-1.5">
+    <aside className="flex w-[360px] shrink-0 flex-col border-r border-[#e5e0d8] bg-white transition-all duration-200">
+      <div className="flex items-center justify-between border-b border-[#e5e0d8] px-2 py-1.5">
         <TripSelector />
+        <button
+          onClick={toggleChat}
+          className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#8b7355] hover:bg-amber-50 hover:text-amber-700"
+          title="收起对话面板"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M10 4l-4 4 4 4" />
+          </svg>
+        </button>
       </div>
       <MessageList messages={messages} onRetry={handleRetry} />
       <ChatInput onSend={handleSend} disabled={isStreaming} />

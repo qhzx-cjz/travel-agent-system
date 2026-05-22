@@ -1,14 +1,13 @@
 "use client";
 
-import { useMemo, memo } from "react";
+import { useMemo, memo, useContext } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import { useAppStore } from "@/lib/store";
 import {
   CARD_DEFAULT_HEIGHT,
   CARD_ROW_GAP,
-  COLUMN_WIDTH,
-  HOUR_WIDTH,
 } from "@/lib/types";
+import { TimelineContext } from "@/lib/contexts/TimelineContext";
 import type { TravelCard as TravelCardType } from "@/lib/types";
 import { computeCardSegments, xToTime, TIMELINE_DIMENSIONS } from "@/lib/utils/time";
 import type { CardSegment } from "@/lib/utils/time";
@@ -37,6 +36,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
   const cards = useAppStore((s) => s.cards);
   const addCard = useAppStore((s) => s.addCard);
   const selectCard = useAppStore((s) => s.selectCard);
+  const { columnWidth, hourWidth } = useContext(TimelineContext);
   const { setNodeRef, isOver } = useDroppable({
     id: `day-${dayIndex}`,
     data: { dayIndex },
@@ -45,7 +45,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
   const handleDoubleClick = (e: React.MouseEvent) => {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const xWithinColumn = e.clientX - rect.left;
-    const time = xToTime(xWithinColumn);
+    const time = xToTime(xWithinColumn, hourWidth);
     const newCard = {
       id: crypto.randomUUID(),
       tripPlanId: "",
@@ -70,13 +70,13 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
   const cardsInDay = useMemo<CardWithSegment[]>(() => {
     const result: CardWithSegment[] = [];
     for (const card of cards) {
-      const segments = computeCardSegments(card);
+      const segments = computeCardSegments(card, hourWidth);
       const seg = segments.find((s) => s.dayIndex === dayIndex);
       if (!seg) continue;
 
       const minutesFromColumnStart =
-        (seg.left / HOUR_WIDTH) * 60;
-      const totalMinutes = (seg.width / HOUR_WIDTH) * 60;
+        (seg.left / hourWidth) * 60;
+      const totalMinutes = (seg.width / hourWidth) * 60;
       const shadowStartHour =
         TIMELINE_DIMENSIONS.dayStartHour +
         Math.floor(minutesFromColumnStart / 60);
@@ -93,7 +93,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
       result.push({ card, segment: seg, shadow });
     }
     return result;
-  }, [cards, dayIndex]);
+  }, [cards, dayIndex, hourWidth]);
 
   const stack = useMemo(
     () => computeStackRows(cardsInDay.map((c) => c.shadow)),
@@ -116,7 +116,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
   return (
     <div
       className="relative shrink-0 border-r border-[#e5e0d8]"
-      style={{ width: COLUMN_WIDTH }}
+      style={{ width: columnWidth }}
     >
       <DayHeader
         dayIndex={dayIndex}
@@ -128,7 +128,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
         ref={setNodeRef}
         onDoubleClick={handleDoubleClick}
         className={`relative transition-colors ${isOver ? "bg-amber-50/50" : ""}`}
-        style={{ height: bodyHeight, paddingTop: 8 }}
+        style={{ height: bodyHeight }}
       >
         <CurrentTimeLine date={date} />
         {cardsInDay.map((c) => {
@@ -146,7 +146,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
       <div
         className="pointer-events-none absolute inset-x-0 top-12 bottom-0"
         style={{
-          backgroundImage: `repeating-linear-gradient(to right, transparent 0, transparent ${HOUR_WIDTH * 2 - 1}px, #f5f0e8 ${HOUR_WIDTH * 2 - 1}px, #f5f0e8 ${HOUR_WIDTH * 2}px)`,
+          backgroundImage: `repeating-linear-gradient(to right, transparent 0, transparent ${hourWidth * 2 - 1}px, #f5f0e8 ${hourWidth * 2 - 1}px, #f5f0e8 ${hourWidth * 2}px)`,
           opacity: 0.4,
         }}
       />

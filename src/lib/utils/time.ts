@@ -15,13 +15,13 @@ export function startMinutesFromColumnStart(
   return (startHour - DAY_START_HOUR) * 60 + startMinute;
 }
 
-export function timeToX(startHour: number, startMinute: number): number {
+export function timeToX(startHour: number, startMinute: number, hourWidth = HOUR_WIDTH): number {
   const minutesFromStart = startMinutesFromColumnStart(startHour, startMinute);
-  return (minutesFromStart / 60) * HOUR_WIDTH;
+  return (minutesFromStart / 60) * hourWidth;
 }
 
-export function durationToWidth(durationMinutes: number): number {
-  return (durationMinutes / 60) * HOUR_WIDTH;
+export function durationToWidth(durationMinutes: number, hourWidth = HOUR_WIDTH): number {
+  return (durationMinutes / 60) * hourWidth;
 }
 
 export function getEndAbsoluteMinutes(card: TravelCard): number {
@@ -46,10 +46,10 @@ export interface CardSegment {
   isLastSegment: boolean;
 }
 
-export function computeCardSegments(card: TravelCard): CardSegment[] {
+export function computeCardSegments(card: TravelCard, hourWidth = HOUR_WIDTH): CardSegment[] {
   if (card.daySpan <= 1) {
-    const left = timeToX(card.startHour, card.startMinute);
-    const width = Math.max(durationToWidth(card.durationMinutes), CARD_MIN_WIDTH);
+    const left = timeToX(card.startHour, card.startMinute, hourWidth);
+    const width = Math.max(durationToWidth(card.durationMinutes, hourWidth), CARD_MIN_WIDTH);
     return [
       {
         dayIndex: card.dayIndex,
@@ -75,8 +75,8 @@ export function computeCardSegments(card: TravelCard): CardSegment[] {
     if (segEndAbs <= segStartAbs) continue;
 
     const left =
-      ((segStartAbs - dayWindowStartAbs) / 60) * HOUR_WIDTH;
-    const width = Math.max(((segEndAbs - segStartAbs) / 60) * HOUR_WIDTH, CARD_MIN_WIDTH);
+      ((segStartAbs - dayWindowStartAbs) / 60) * hourWidth;
+    const width = Math.max(((segEndAbs - segStartAbs) / 60) * hourWidth, CARD_MIN_WIDTH);
 
     segments.push({
       dayIndex: day,
@@ -123,8 +123,8 @@ export function clampMinutesInColumn(minutes: number): number {
   return Math.max(0, Math.min(minutes, max - 30));
 }
 
-export function xToColumnMinutes(x: number): number {
-  return (x / HOUR_WIDTH) * 60;
+export function xToColumnMinutes(x: number, hourWidth = HOUR_WIDTH): number {
+  return (x / hourWidth) * 60;
 }
 
 export interface ColumnTimeResult {
@@ -132,8 +132,8 @@ export interface ColumnTimeResult {
   startMinute: number;
 }
 
-export function xToTime(xWithinColumn: number): ColumnTimeResult {
-  const raw = xToColumnMinutes(xWithinColumn);
+export function xToTime(xWithinColumn: number, hourWidth = HOUR_WIDTH): ColumnTimeResult {
+  const raw = xToColumnMinutes(xWithinColumn, hourWidth);
   const snapped = clampMinutesInColumn(snapTo30Min(raw));
   return {
     startHour: DAY_START_HOUR + Math.floor(snapped / 60),

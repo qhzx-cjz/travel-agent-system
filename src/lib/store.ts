@@ -3,7 +3,7 @@ import type { TravelCard, CardLink, ChatMessage, HistorySnapshot, TripSummary } 
 
 const PERSIST_KEY = "trip-store-v1";
 
-function persistState(state: Pick<AppState, "tripId" | "tripTitle" | "destination" | "startDate" | "endDate" | "budget" | "cards" | "links" | "messages">) {
+function persistState(state: Pick<AppState, "tripId" | "tripTitle" | "destination" | "startDate" | "endDate" | "budget" | "cards" | "links" | "messages" | "isChatCollapsed">) {
   try {
     localStorage.setItem(PERSIST_KEY, JSON.stringify(state));
   } catch {
@@ -52,6 +52,8 @@ interface AppState {
 
   selectedCardId: string | null;
   isSidebarOpen: boolean;
+  isChatCollapsed: boolean;
+  toggleChat: () => void;
 
   history: HistorySnapshot[];
   historyIndex: number;
@@ -117,6 +119,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   isStreaming: false,
   selectedCardId: null,
   isSidebarOpen: false,
+  isChatCollapsed: false,
   history: [],
   historyIndex: -1,
   scrollToTodaySignal: 0,
@@ -232,6 +235,8 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   closeSidebar: () => set({ isSidebarOpen: false, selectedCardId: null }),
 
+  toggleChat: () => set((s) => ({ isChatCollapsed: !s.isChatCollapsed })),
+
   pushHistory: () => {
     const { cards, links, history, historyIndex } = get();
     const snapshot: HistorySnapshot = {
@@ -310,6 +315,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         cards: (t.cards ?? []) as TravelCard[],
         links: (t.links ?? []) as CardLink[],
         messages: normalizeMessages((t.messages ?? []) as ChatMessage[]),
+        isChatCollapsed: get().isChatCollapsed,
         history: [] as HistorySnapshot[],
         historyIndex: -1,
       };
@@ -341,7 +347,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   syncToServer: async () => {
-    const { tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages } = get();
+    const { tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages, isChatCollapsed } = get();
     if (!destination || !startDate || !endDate) return;
 
     const payload = {
@@ -380,7 +386,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     };
 
     // Always persist to localStorage first
-    persistState({ tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages });
+    persistState({ tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages, isChatCollapsed });
 
     try {
       if (tripId) {
@@ -401,7 +407,7 @@ export const useAppStore = create<AppState>((set, get) => ({
               const data = await postRes.json();
               if (data.trip?.id) {
                 set({ tripId: data.trip.id });
-                persistState({ tripId: data.trip.id, tripTitle, destination, startDate, endDate, budget, cards, links, messages });
+                persistState({ tripId: data.trip.id, tripTitle, destination, startDate, endDate, budget, cards, links, messages, isChatCollapsed });
               }
               get().fetchTripList();
             } else {
@@ -436,8 +442,8 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   scheduleSync: () => {
     // Persist to localStorage immediately on every change
-    const { tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages } = get();
-    persistState({ tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages });
+    const { tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages, isChatCollapsed } = get();
+    persistState({ tripId, tripTitle, destination, startDate, endDate, budget, cards, links, messages, isChatCollapsed });
 
     if (syncTimer) clearTimeout(syncTimer);
     syncTimer = setTimeout(() => get().syncToServer(), 2000);
@@ -457,6 +463,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         cards: local.cards ?? [],
         links: local.links ?? [],
         messages: normalizeMessages(local.messages ?? []),
+        isChatCollapsed: local.isChatCollapsed ?? false,
         history: [],
         historyIndex: -1,
       });
@@ -495,6 +502,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         cards: (detail.trip.cards ?? []) as TravelCard[],
         links: (detail.trip.links ?? []) as CardLink[],
         messages: normalizeMessages((detail.trip.messages ?? []) as ChatMessage[]),
+        isChatCollapsed: get().isChatCollapsed,
       };
       persistState(serverState);
       set({ ...serverState, history: [], historyIndex: -1 });

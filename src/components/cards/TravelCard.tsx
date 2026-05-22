@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect, memo } from "react";
+import { useState, useCallback, useRef, useEffect, memo, useContext } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { useAppStore } from "@/lib/store";
 import {
@@ -12,10 +12,12 @@ import {
 import type { TravelCard as TravelCardType, CardCategory } from "@/lib/types";
 import { formatCardTimeLabel, formatHM } from "@/lib/utils/time";
 import type { CardSegment } from "@/lib/utils/time";
+import { TimelineContext } from "@/lib/contexts/TimelineContext";
 import { CardCategoryIcon } from "./CardCategoryIcon";
 import { CardAnchor } from "./CardAnchor";
 import { ResizeHandle } from "./ResizeHandle";
 import { CardContextMenu } from "./CardContextMenu";
+import { CardTooltip } from "./CardTooltip";
 import { useEscapeHandler } from "@/lib/hooks/useHotkeys";
 
 interface TravelCardProps {
@@ -72,6 +74,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
   const updateCard = useAppStore((s) => s.updateCard);
   const deleteCard = useAppStore((s) => s.deleteCard);
   const addCard = useAppStore((s) => s.addCard);
+  const { cardTopOffset } = useContext(TimelineContext);
 
   const isCrossDay = card.daySpan > 1;
   const draggable = !isCrossDay;
@@ -91,7 +94,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
   const isSelected = selectedId === card.id;
   const styles = CATEGORY_STYLES[card.category];
 
-  const top = rowIndex * (CARD_DEFAULT_HEIGHT + CARD_ROW_GAP);
+  const top = rowIndex * (CARD_DEFAULT_HEIGHT + CARD_ROW_GAP) + cardTopOffset;
   const width = segment.width;
   const height = CARD_DEFAULT_HEIGHT;
 
@@ -110,6 +113,8 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
 
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [tooltipRect, setTooltipRect] = useState<DOMRect | null>(null);
 
   useEscapeHandler(30, useCallback(() => {
     if (isEditing) {
@@ -145,6 +150,18 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
     },
     [],
   );
+
+  const handleMouseEnter = useCallback(
+    (e: React.MouseEvent) => {
+      setIsHovered(true);
+      setTooltipRect(e.currentTarget.getBoundingClientRect());
+    },
+    [],
+  );
+
+  const handleMouseLeave = useCallback(() => {
+    setIsHovered(false);
+  }, []);
 
   const handleDoubleClick = useCallback(
     (e: React.MouseEvent) => {
@@ -221,6 +238,8 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
         onClick={handleClick}
         onContextMenu={handleContextMenu}
         onDoubleClick={handleDoubleClick}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         title={density === "narrow" ? `${card.title} · ${card.location}` : undefined}
         style={{
           position: "absolute",
@@ -337,6 +356,12 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           onChangeCategory={handleChangeCategory}
         />
       )}
+
+      <CardTooltip
+        card={card}
+        rect={tooltipRect}
+        visible={isHovered && !isDragging}
+      />
     </>
   );
 });

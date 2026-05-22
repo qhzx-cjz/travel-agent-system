@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import dayjs from "dayjs";
 import {
   DndContext,
@@ -11,12 +11,13 @@ import {
 } from "@dnd-kit/core";
 import { useAppStore } from "@/lib/store";
 import { useEscapeHandler } from "@/lib/hooks/useHotkeys";
-import { COLUMN_WIDTH, HOUR_WIDTH } from "@/lib/types";
+import { DAY_HOURS_VISIBLE } from "@/lib/types";
 import {
   clampMinutesInColumn,
   snapTo30Min,
   TIMELINE_DIMENSIONS,
 } from "@/lib/utils/time";
+import { TimelineContext } from "@/lib/contexts/TimelineContext";
 import { DayColumn } from "./DayColumn";
 import { EmptyState } from "./EmptyState";
 
@@ -34,6 +35,8 @@ export function TimelineView() {
   const closeSidebar = useAppStore((s) => s.closeSidebar);
   const moveCard = useAppStore((s) => s.moveCard);
   const scrollSignal = useAppStore((s) => s.scrollToTodaySignal);
+  const isChatCollapsed = useAppStore((s) => s.isChatCollapsed);
+  const isSidebarOpen = useAppStore((s) => s.isSidebarOpen);
 
   useEscapeHandler(10, () => {
     useAppStore.getState().closeSidebar();
@@ -41,6 +44,8 @@ export function TimelineView() {
   });
 
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(800);
 
   const days = useMemo<DayInfo[]>(() => {
     if (!startDate || !endDate) return [];
@@ -60,11 +65,25 @@ export function TimelineView() {
     });
   }, [startDate, endDate]);
 
+  const availableWidth = containerWidth - (isSidebarOpen ? 340 : 0);
+  const columnWidth = isChatCollapsed
+    ? availableWidth / 2
+    : availableWidth;
+  const hourWidth = columnWidth / DAY_HOURS_VISIBLE;
+  // Card baseline: 25vh from the top = 75% from the page bottom
+  const cardTopOffset = Math.max(
+    8,
+    Math.round((typeof window !== "undefined" ? window.innerHeight : 900) * 0.25 - 108),
+  );
+
+  const dimsRef = useRef({ columnWidth, hourWidth });
+  dimsRef.current = { columnWidth, hourWidth };
+
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
   );
 
-  const handleDragEnd = (event: DragEndEvent) => {
+  const handleDragEnd = useCallback((event: DragEndEvent) => {
     const data = event.active.data.current as
       | { cardId: string; originalDayIndex: number; originalStartMinutes: number }
       | undefined;
@@ -73,14 +92,16 @@ export function TimelineView() {
     const overDayIndex = (event.over?.data.current as { dayIndex?: number } | undefined)?.dayIndex;
     const newDayIndex = overDayIndex ?? data.originalDayIndex;
 
+    const { columnWidth: cw, hourWidth: hw } = dimsRef.current;
+
     const dayShift = newDayIndex - data.originalDayIndex;
-    const dayShiftPx = dayShift * COLUMN_WIDTH;
+    const dayShiftPx = dayShift * cw;
 
     const originalLeftPx =
       ((data.originalStartMinutes - TIMELINE_DIMENSIONS.dayStartHour * 60) / 60) *
-      HOUR_WIDTH;
+      hw;
     const newLeftPx = originalLeftPx + event.delta.x - dayShiftPx;
-    const rawMinutes = (newLeftPx / HOUR_WIDTH) * 60;
+    const rawMinutes = (newLeftPx / hw) * 60;
     const snapped = clampMinutesInColumn(snapTo30Min(rawMinutes));
 
     const newStartHour =
@@ -88,39 +109,71 @@ export function TimelineView() {
     const newStartMinute = snapped % 60;
 
     moveCard(data.cardId, newDayIndex, newStartHour, newStartMinute);
-  };
+  }, [moveCard]);
+
+  // ResizeObserver for container width
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setContainerWidth(entry.contentRect.width);
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [cards.length]);
+
+  // wheel → horizontal scroll
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => el.removeEventListener("wheel", handleWheel);
+  }, [cards.length]);
 
   useEffect(() => {
     if (scrollSignal === 0) return;
     if (!scrollerRef.current) return;
     const todayIdx = days.findIndex((d) => d.isToday);
     if (todayIdx === -1) return;
-    const target = Math.max(0, todayIdx * COLUMN_WIDTH - 40);
+    const target = Math.max(0, todayIdx * columnWidth - 40);
     scrollerRef.current.scrollTo({ left: target, behavior: "smooth" });
-  }, [scrollSignal, days]);
-
-  if (cards.length === 0) {
-    return <EmptyState isLoading={isStreaming} />;
-  }
+  }, [scrollSignal, days, columnWidth]);
 
   return (
-    <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
-      <div
-        ref={scrollerRef}
-        className="flex flex-1 overflow-x-auto overflow-y-hidden bg-[#faf9f6]"
-        onClick={() => closeSidebar()}
-      >
-        <div className="flex min-h-full">
-          {days.map((d) => (
-            <DayColumn
-              key={d.dayIndex}
-              dayIndex={d.dayIndex}
-              date={d.date}
-              isToday={d.isToday}
-            />
-          ))}
+    <TimelineContext.Provider value={{ columnWidth, hourWidth, cardTopOffset }}>
+      <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
+        <div
+          ref={containerRef}
+          className="flex flex-1 overflow-hidden bg-[#faf9f6]"
+        >
+          {cards.length === 0 ? (
+            <EmptyState isLoading={isStreaming} />
+          ) : (
+            <div
+              ref={scrollerRef}
+              className="flex flex-1 overflow-x-auto overflow-y-hidden"
+              onClick={() => closeSidebar()}
+            >
+              <div className="flex min-h-full">
+                {days.map((d) => (
+                  <DayColumn
+                    key={d.dayIndex}
+                    dayIndex={d.dayIndex}
+                    date={d.date}
+                    isToday={d.isToday}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      </div>
-    </DndContext>
+      </DndContext>
+    </TimelineContext.Provider>
   );
 }
