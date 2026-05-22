@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useAppStore } from "@/lib/store";
 import type { ChatMessage } from "@/lib/types";
 import { MessageList } from "./MessageList";
@@ -14,8 +14,12 @@ export function ChatPanel() {
   const setStreaming = useAppStore((s) => s.setStreaming);
   const setTrip = useAppStore((s) => s.setTrip);
 
+  const lastUserMessageRef = useRef<string>("");
+
   const handleSend = useCallback(
     async (text: string) => {
+      lastUserMessageRef.current = text;
+
       const userMsg: ChatMessage = {
         id: crypto.randomUUID(),
         role: "user",
@@ -139,17 +143,37 @@ export function ChatPanel() {
                   cards: parsed.trip.cards ?? [],
                   links: parsed.trip.links ?? [],
                 });
+              } else if (parsed.type === "error") {
+                const errorMsg: string = parsed.message ?? "服务暂时不可用，请稍后再试。";
+                useAppStore.setState((s) => ({
+                  messages: s.messages.map((m) =>
+                    m.id === assistantMsgId
+                      ? {
+                          ...m,
+                          content: errorMsg,
+                          metadata: { isError: true },
+                        }
+                      : m,
+                  ),
+                }));
+                break;
               }
             } catch {
               // ignore malformed
             }
           }
         }
-      } catch {
+      } catch (err) {
+        let errorContent: string;
+        if (err instanceof TypeError) {
+          errorContent = "网络连接失败，请检查网络后重试。";
+        } else {
+          errorContent = "服务暂时不可用，请稍后重试。";
+        }
         useAppStore.setState((s) => ({
           messages: s.messages.map((m) =>
             m.id === assistantMsgId
-              ? { ...m, content: "抱歉，服务暂时不可用，请稍后再试。" }
+              ? { ...m, content: errorContent, metadata: { isError: true } }
               : m,
           ),
         }));
@@ -160,12 +184,22 @@ export function ChatPanel() {
     [addMessage, setStreaming, setTrip],
   );
 
+  const handleRetry = useCallback(() => {
+    const lastText = lastUserMessageRef.current;
+    if (!lastText) return;
+    // Remove the error message before retrying
+    useAppStore.setState((s) => ({
+      messages: s.messages.filter((m) => !m.metadata?.isError),
+    }));
+    handleSend(lastText);
+  }, [handleSend]);
+
   return (
     <aside className="flex w-[360px] shrink-0 flex-col border-r border-[#e5e0d8] bg-white">
       <div className="border-b border-[#e5e0d8] px-2 py-1.5">
         <TripSelector />
       </div>
-      <MessageList messages={messages} />
+      <MessageList messages={messages} onRetry={handleRetry} />
       <ChatInput onSend={handleSend} disabled={isStreaming} />
     </aside>
   );

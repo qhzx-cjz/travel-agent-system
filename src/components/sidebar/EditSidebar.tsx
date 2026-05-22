@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useCallback } from "react";
 import { useAppStore } from "@/lib/store";
+import { useEscapeHandler } from "@/lib/hooks/useHotkeys";
 import { CardDetailForm } from "./CardDetailForm";
 
 export function EditSidebar() {
@@ -12,21 +13,13 @@ export function EditSidebar() {
 
   const card = cards.find((c) => c.id === selectedCardId);
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeSidebar();
-      }
-    },
-    [closeSidebar],
-  );
-
-  useEffect(() => {
-    if (isSidebarOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-      return () => window.removeEventListener("keydown", handleKeyDown);
+  useEscapeHandler(50, useCallback(() => {
+    if (useAppStore.getState().isSidebarOpen) {
+      closeSidebar();
+      return true;
     }
-  }, [isSidebarOpen, handleKeyDown]);
+    return false;
+  }, [closeSidebar]));
 
   return (
     <div

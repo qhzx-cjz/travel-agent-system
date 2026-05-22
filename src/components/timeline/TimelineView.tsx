@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useCallback } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import dayjs from "dayjs";
 import {
   DndContext,
@@ -10,6 +10,7 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { useAppStore } from "@/lib/store";
+import { useEscapeHandler } from "@/lib/hooks/useHotkeys";
 import { COLUMN_WIDTH, HOUR_WIDTH } from "@/lib/types";
 import {
   clampMinutesInColumn,
@@ -27,13 +28,17 @@ interface DayInfo {
 
 export function TimelineView() {
   const cards = useAppStore((s) => s.cards);
+  const isStreaming = useAppStore((s) => s.isStreaming);
   const startDate = useAppStore((s) => s.startDate);
   const endDate = useAppStore((s) => s.endDate);
   const closeSidebar = useAppStore((s) => s.closeSidebar);
   const moveCard = useAppStore((s) => s.moveCard);
   const scrollSignal = useAppStore((s) => s.scrollToTodaySignal);
-  const selectedCardId = useAppStore((s) => s.selectedCardId);
-  const deleteCard = useAppStore((s) => s.deleteCard);
+
+  useEscapeHandler(10, () => {
+    useAppStore.getState().closeSidebar();
+    return true;
+  });
 
   const scrollerRef = useRef<HTMLDivElement>(null);
 
@@ -58,27 +63,6 @@ export function TimelineView() {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
   );
-
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Delete" || e.key === "Backspace") {
-        const target = e.target as HTMLElement;
-        if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT") return;
-        if (selectedCardId) {
-          deleteCard(selectedCardId);
-        }
-      }
-      if (e.key === "Escape") {
-        useAppStore.getState().closeSidebar();
-      }
-    },
-    [selectedCardId, deleteCard],
-  );
-
-  useEffect(() => {
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleKeyDown]);
 
   const handleDragEnd = (event: DragEndEvent) => {
     const data = event.active.data.current as
@@ -115,8 +99,8 @@ export function TimelineView() {
     scrollerRef.current.scrollTo({ left: target, behavior: "smooth" });
   }, [scrollSignal, days]);
 
-  if (cards.length === 0 && days.length === 0) {
-    return <EmptyState />;
+  if (cards.length === 0) {
+    return <EmptyState isLoading={isStreaming} />;
   }
 
   return (

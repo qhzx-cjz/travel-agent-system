@@ -7,6 +7,7 @@ import { MessageBubble } from "./MessageBubble";
 
 interface MessageListProps {
   messages: ChatMessage[];
+  onRetry?: () => void;
 }
 
 const NEW_TRIP_HINTS = [
@@ -22,7 +23,7 @@ const REFINE_HINTS = [
   "更换第四天的酒店为五星级",
 ];
 
-export function MessageList({ messages }: MessageListProps) {
+export function MessageList({ messages, onRetry }: MessageListProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
   const hasTrip = useAppStore((s) => s.cards.length > 0);
   const hints = hasTrip ? REFINE_HINTS : NEW_TRIP_HINTS;
@@ -59,7 +60,7 @@ export function MessageList({ messages }: MessageListProps) {
         </div>
       )}
       {messages.map((msg) => (
-        <MessageBubble key={msg.id} message={msg} />
+        <MessageBubble key={msg.id} message={msg} onRetry={onRetry} />
       ))}
       <div ref={bottomRef} />
     </div>

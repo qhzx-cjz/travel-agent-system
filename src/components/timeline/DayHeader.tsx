@@ -1,3 +1,4 @@
+import { memo } from "react";
 import dayjs from "dayjs";
 
 interface DayHeaderProps {
@@ -9,7 +10,7 @@ interface DayHeaderProps {
 
 const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
-export function DayHeader({
+export const DayHeader = memo(function DayHeader({
   dayIndex,
   date,
   totalCost,
@@ -41,4 +42,4 @@ export function DayHeader({
       )}
     </div>
   );
-}
+});

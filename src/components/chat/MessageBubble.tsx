@@ -5,10 +5,12 @@ import { ParamCard } from "./ParamCard";
 
 interface MessageBubbleProps {
   message: ChatMessage;
+  onRetry?: () => void;
 }
 
-export function MessageBubble({ message }: MessageBubbleProps) {
+export function MessageBubble({ message, onRetry }: MessageBubbleProps) {
   const isUser = message.role === "user";
+  const isError = !!message.metadata?.isError;
 
   if (message.type === "param_card" && message.metadata?.extractedParams) {
     return (
@@ -24,10 +26,26 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
           isUser
             ? "bg-amber-500 text-white shadow-sm"
-            : "bg-[#f5f0e8] text-[#3d3628]"
+            : isError
+              ? "border border-red-200 bg-red-50 text-red-700"
+              : "bg-[#f5f0e8] text-[#3d3628]"
         }`}
       >
-        {message.content || (
+        {isError ? (
+          <div>
+            <p>{message.content}</p>
+            {onRetry && (
+              <button
+                onClick={onRetry}
+                className="mt-1.5 text-xs font-medium text-red-600 underline underline-offset-2 hover:text-red-700"
+              >
+                重新发送
+              </button>
+            )}
+          </div>
+        ) : message.content ? (
+          message.content
+        ) : (
           <span className="inline-flex items-center gap-1 px-1">
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-300 [animation-delay:0ms]" />
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-400 [animation-delay:150ms]" />

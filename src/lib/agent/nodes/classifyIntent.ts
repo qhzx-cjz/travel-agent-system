@@ -22,17 +22,32 @@ export interface HistoryMessage {
   content: string;
 }
 
+const MAX_CHARACTERS = 12_000; // ~6000 tokens at ~2 chars/token
+
 export function buildMessages(
   userMessage: string,
   history: HistoryMessage[] = [],
 ): Array<{ role: string; content: string }> {
-  const trimmed = history
+  const filtered = history
     .filter((m) => m.content && m.content.trim().length > 0)
-    .filter((m) => m.role === "user" || m.role === "assistant")
-    .slice(-20);
+    .filter((m) => m.role === "user" || m.role === "assistant");
+
+  const systemOverhead = SYSTEM_PROMPT.length;
+  const userOverhead = userMessage.length;
+  let available = MAX_CHARACTERS - systemOverhead - userOverhead;
+
+  // Take most recent messages that fit within the character budget
+  const selected: HistoryMessage[] = [];
+  for (let i = filtered.length - 1; i >= 0; i--) {
+    const chars = filtered[i].content.length;
+    if (available - chars < 0) break;
+    available -= chars;
+    selected.unshift(filtered[i]);
+  }
+
   return [
     { role: "system", content: SYSTEM_PROMPT },
-    ...trimmed,
+    ...selected,
     { role: "user", content: userMessage },
   ];
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect, memo } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { useAppStore } from "@/lib/store";
 import {
@@ -16,6 +16,7 @@ import { CardCategoryIcon } from "./CardCategoryIcon";
 import { CardAnchor } from "./CardAnchor";
 import { ResizeHandle } from "./ResizeHandle";
 import { CardContextMenu } from "./CardContextMenu";
+import { useEscapeHandler } from "@/lib/hooks/useHotkeys";
 
 interface TravelCardProps {
   card: TravelCardType;
@@ -65,7 +66,7 @@ const CATEGORY_STYLES: Record<
   },
 };
 
-export function TravelCard({ card, segment, rowIndex }: TravelCardProps) {
+export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: TravelCardProps) {
   const selectedId = useAppStore((s) => s.selectedCardId);
   const selectCard = useAppStore((s) => s.selectCard);
   const updateCard = useAppStore((s) => s.updateCard);
@@ -109,6 +110,15 @@ export function TravelCard({ card, segment, rowIndex }: TravelCardProps) {
 
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [isEditing, setIsEditing] = useState(false);
+
+  useEscapeHandler(30, useCallback(() => {
+    if (isEditing) {
+      setEditTitle(card.title);
+      setIsEditing(false);
+      return true;
+    }
+    return false;
+  }, [isEditing, card.title]));
   const [editTitle, setEditTitle] = useState(card.title);
   const editInputRef = useRef<HTMLInputElement>(null);
 
@@ -329,4 +339,4 @@ export function TravelCard({ card, segment, rowIndex }: TravelCardProps) {
       )}
     </>
   );
-}
+});

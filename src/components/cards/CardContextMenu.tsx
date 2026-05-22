@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import type { TravelCard, CardCategory } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/types";
+import { useEscapeHandler } from "@/lib/hooks/useHotkeys";
 
 interface CardContextMenuProps {
   card: TravelCard;
@@ -32,21 +33,16 @@ export function CardContextMenu({
 }: CardContextMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
 
+  useEscapeHandler(100, useCallback(() => { onClose(); return true; }, [onClose]));
+
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
         onClose();
       }
     };
-    const keyHandler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
     window.addEventListener("mousedown", handler, true);
-    window.addEventListener("keydown", keyHandler);
-    return () => {
-      window.removeEventListener("mousedown", handler, true);
-      window.removeEventListener("keydown", keyHandler);
-    };
+    return () => window.removeEventListener("mousedown", handler, true);
   }, [onClose]);
 
   const style: React.CSSProperties = {

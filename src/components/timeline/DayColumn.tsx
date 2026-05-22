@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, memo } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import { useAppStore } from "@/lib/store";
 import {
@@ -33,7 +33,7 @@ interface CardWithSegment {
   shadow: TravelCardType;
 }
 
-export function DayColumn({ dayIndex, date, isToday }: DayColumnProps) {
+export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: DayColumnProps) {
   const cards = useAppStore((s) => s.cards);
   const addCard = useAppStore((s) => s.addCard);
   const selectCard = useAppStore((s) => s.selectCard);
@@ -152,6 +152,6 @@ export function DayColumn({ dayIndex, date, isToday }: DayColumnProps) {
       />
     </div>
   );
-}
+});
 
 export const DAY_COLUMN_HEADER_HEIGHT = HEADER_HEIGHT;
