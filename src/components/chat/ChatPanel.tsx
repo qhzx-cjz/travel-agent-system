@@ -5,6 +5,7 @@ import { useAppStore } from "@/lib/store";
 import type { ChatMessage } from "@/lib/types";
 import { MessageList } from "./MessageList";
 import { ChatInput } from "./ChatInput";
+import { TripSelector } from "@/components/layout/TripSelector";
 
 export function ChatPanel() {
   const messages = useAppStore((s) => s.messages);
@@ -36,10 +37,50 @@ export function ChatPanel() {
       setStreaming(true);
 
       try {
+        const priorMessages = useAppStore.getState().messages;
+        const history = priorMessages
+          .filter((m) => m.id !== userMsg.id && m.id !== assistantMsgId)
+          .filter((m) => m.role === "user" || m.role === "assistant")
+          .filter((m) => m.content && m.content.trim().length > 0)
+          .map((m) => ({ role: m.role as "user" | "assistant", content: m.content }));
+
+        // Build tripState if there's an existing trip
+        const currentCards = useAppStore.getState().cards;
+        let tripState: object | undefined;
+        if (currentCards.length > 0) {
+          const cardIdToIndex = new Map<string, number>();
+          currentCards.forEach((c, i) => cardIdToIndex.set(c.id, i));
+
+          const stateLinks = useAppStore.getState().links;
+          tripState = {
+            title: useAppStore.getState().tripTitle,
+            destination: useAppStore.getState().destination,
+            startDate: useAppStore.getState().startDate,
+            endDate: useAppStore.getState().endDate,
+            budget: useAppStore.getState().budget,
+            cards: currentCards.map((c) => ({
+              title: c.title,
+              category: c.category,
+              dayIndex: c.dayIndex,
+              daySpan: c.daySpan,
+              startHour: c.startHour,
+              startMinute: c.startMinute,
+              durationMinutes: c.durationMinutes,
+              location: c.location,
+              description: c.description,
+              cost: c.cost,
+            })),
+            links: stateLinks.map((l) => ({
+              fromIndex: cardIdToIndex.get(l.fromCardId) ?? 0,
+              toIndex: cardIdToIndex.get(l.toCardId) ?? 0,
+            })),
+          };
+        }
+
         const response = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text }),
+          body: JSON.stringify({ message: text, history, tripState }),
         });
 
         if (!response.ok || !response.body) {
@@ -121,11 +162,8 @@ export function ChatPanel() {
 
   return (
     <aside className="flex w-[360px] shrink-0 flex-col border-r border-[#e5e0d8] bg-white">
-      <div className="border-b border-[#e5e0d8] px-5 py-3.5">
-        <div className="flex items-center gap-2">
-          <div className="h-2 w-2 rounded-full bg-amber-400" />
-          <h2 className="text-sm font-semibold text-[#1a1a1a]">对话</h2>
-        </div>
+      <div className="border-b border-[#e5e0d8] px-2 py-1.5">
+        <TripSelector />
       </div>
       <MessageList messages={messages} />
       <ChatInput onSend={handleSend} disabled={isStreaming} />

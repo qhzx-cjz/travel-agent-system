@@ -2,14 +2,30 @@
 
 import { useEffect, useRef } from "react";
 import type { ChatMessage } from "@/lib/types";
+import { useAppStore } from "@/lib/store";
 import { MessageBubble } from "./MessageBubble";
 
 interface MessageListProps {
   messages: ChatMessage[];
 }
 
+const NEW_TRIP_HINTS = [
+  "我想去东京玩 5 天，预算 1.5 万",
+  "推荐一个云南 7 天自驾路线",
+  "帮我安排一个周末周边游",
+];
+
+const REFINE_HINTS = [
+  "把第二天的午餐换成寿司店",
+  "在第三天加一个温泉行程",
+  "调整预算到 2 万元",
+  "更换第四天的酒店为五星级",
+];
+
 export function MessageList({ messages }: MessageListProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
+  const hasTrip = useAppStore((s) => s.cards.length > 0);
+  const hints = hasTrip ? REFINE_HINTS : NEW_TRIP_HINTS;
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -31,10 +47,10 @@ export function MessageList({ messages }: MessageListProps) {
             AI 旅行规划助手
           </p>
           <p className="mt-1 text-xs text-[#c4b99a]">
-            描述你的旅行需求，我来帮你规划行程
+            {hasTrip ? "描述你想如何调整行程" : "描述你的旅行需求，我来帮你规划行程"}
           </p>
           <div className="mt-4 flex flex-col gap-1.5">
-            {["我想去东京玩 5 天，预算 1.5 万", "推荐一个云南 7 天自驾路线", "帮我安排一个周末周边游"].map((hint) => (
+            {hints.map((hint) => (
               <p key={hint} className="text-xs text-[#d4c8b5]">
                 &ldquo;{hint}&rdquo;
               </p>

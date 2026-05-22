@@ -62,6 +62,18 @@ export interface HistorySnapshot {
   links: CardLink[];
 }
 
+export interface TripSummary {
+  id: string;
+  title: string;
+  destination: string;
+  startDate: string;
+  endDate: string;
+  totalDays: number;
+  budget: number;
+  cardCount?: number;
+  updatedAt: string;
+}
+
 export interface TripParams {
   destination: string | null;
   startDate: string | null;
@@ -89,10 +101,13 @@ export const STACK_PRIORITY: CardCategory[] = [
   "other",
 ];
 
-export const COLUMN_WIDTH = 280;
+export const COLUMN_WIDTH = 400;
 export const DAY_HOURS_VISIBLE = 20;
 export const HOUR_WIDTH = COLUMN_WIDTH / DAY_HOURS_VISIBLE;
-export const CARD_MIN_WIDTH = 30;
-export const CARD_DEFAULT_HEIGHT = 48;
-export const CARD_ROW_GAP = 8;
+export const CARD_MIN_WIDTH = 36;
+export const CARD_DEFAULT_HEIGHT = 56;
+export const CARD_ROW_GAP = 10;
 export const CROSS_DAY_THRESHOLD = 0.2;
+
+export const DENSITY_FULL_MIN = 100;
+export const DENSITY_MEDIUM_MIN = 40;

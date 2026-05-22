@@ -17,9 +17,22 @@ export function stripParamsBlock(text: string): string {
   return text.replace(PARAM_PATTERN, "").trim();
 }
 
-export function buildMessages(userMessage: string): Array<{ role: string; content: string }> {
+export interface HistoryMessage {
+  role: "user" | "assistant" | "system";
+  content: string;
+}
+
+export function buildMessages(
+  userMessage: string,
+  history: HistoryMessage[] = [],
+): Array<{ role: string; content: string }> {
+  const trimmed = history
+    .filter((m) => m.content && m.content.trim().length > 0)
+    .filter((m) => m.role === "user" || m.role === "assistant")
+    .slice(-20);
   return [
     { role: "system", content: SYSTEM_PROMPT },
+    ...trimmed,
     { role: "user", content: userMessage },
   ];
 }

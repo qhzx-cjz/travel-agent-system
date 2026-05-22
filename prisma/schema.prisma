@@ -78,9 +78,10 @@ model TripPlan {
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 
-  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  cards TravelCard[]
-  links CardLink[]
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cards    TravelCard[]
+  links    CardLink[]
+  messages ChatMessage[]
 
   @@map("trip_plans")
 }
@@ -107,6 +108,21 @@ model TravelCard {
   incomingLinks CardLink[] @relation("ToCard")
 
   @@map("travel_cards")
+}
+
+model ChatMessage {
+  id         String   @id @default(uuid())
+  tripPlanId String
+  role       String
+  content    String
+  type       String   @default("text")
+  metadata   String?
+  timestamp  Int
+  createdAt  DateTime @default(now())
+
+  tripPlan TripPlan @relation(fields: [tripPlanId], references: [id], onDelete: Cascade)
+
+  @@map("chat_messages")
 }
 
 model CardLink {

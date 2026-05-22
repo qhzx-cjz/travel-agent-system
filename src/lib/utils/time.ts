@@ -1,0 +1,146 @@
+import {
+  COLUMN_WIDTH,
+  DAY_HOURS_VISIBLE,
+  HOUR_WIDTH,
+  CARD_MIN_WIDTH,
+} from "@/lib/types";
+import type { TravelCard } from "@/lib/types";
+
+const DAY_START_HOUR = 6;
+
+export function startMinutesFromColumnStart(
+  startHour: number,
+  startMinute: number,
+): number {
+  return (startHour - DAY_START_HOUR) * 60 + startMinute;
+}
+
+export function timeToX(startHour: number, startMinute: number): number {
+  const minutesFromStart = startMinutesFromColumnStart(startHour, startMinute);
+  return (minutesFromStart / 60) * HOUR_WIDTH;
+}
+
+export function durationToWidth(durationMinutes: number): number {
+  return (durationMinutes / 60) * HOUR_WIDTH;
+}
+
+export function getEndAbsoluteMinutes(card: TravelCard): number {
+  const startAbs =
+    card.dayIndex * 24 * 60 + card.startHour * 60 + card.startMinute;
+  return startAbs + card.durationMinutes;
+}
+
+export function getStartAbsoluteMinutes(card: TravelCard): number {
+  return card.dayIndex * 24 * 60 + card.startHour * 60 + card.startMinute;
+}
+
+export function isCardCrossDay(card: TravelCard): boolean {
+  return card.daySpan > 1;
+}
+
+export interface CardSegment {
+  dayIndex: number;
+  left: number;
+  width: number;
+  isFirstSegment: boolean;
+  isLastSegment: boolean;
+}
+
+export function computeCardSegments(card: TravelCard): CardSegment[] {
+  if (card.daySpan <= 1) {
+    const left = timeToX(card.startHour, card.startMinute);
+    const width = Math.max(durationToWidth(card.durationMinutes), CARD_MIN_WIDTH);
+    return [
+      {
+        dayIndex: card.dayIndex,
+        left,
+        width,
+        isFirstSegment: true,
+        isLastSegment: true,
+      },
+    ];
+  }
+
+  const segments: CardSegment[] = [];
+  const startAbs = getStartAbsoluteMinutes(card);
+  const endAbs = startAbs + card.durationMinutes;
+
+  for (let i = 0; i < card.daySpan; i++) {
+    const day = card.dayIndex + i;
+    const dayWindowStartAbs = day * 24 * 60 + DAY_START_HOUR * 60;
+    const dayWindowEndAbs = dayWindowStartAbs + DAY_HOURS_VISIBLE * 60;
+
+    const segStartAbs = Math.max(startAbs, dayWindowStartAbs);
+    const segEndAbs = Math.min(endAbs, dayWindowEndAbs);
+    if (segEndAbs <= segStartAbs) continue;
+
+    const left =
+      ((segStartAbs - dayWindowStartAbs) / 60) * HOUR_WIDTH;
+    const width = Math.max(((segEndAbs - segStartAbs) / 60) * HOUR_WIDTH, CARD_MIN_WIDTH);
+
+    segments.push({
+      dayIndex: day,
+      left,
+      width,
+      isFirstSegment: i === 0,
+      isLastSegment: i === card.daySpan - 1,
+    });
+  }
+
+  return segments;
+}
+
+export function formatCardTimeLabel(card: TravelCard): string {
+  const start = formatHM(card.startHour, card.startMinute);
+  const endTotal = card.startHour * 60 + card.startMinute + card.durationMinutes;
+  const endHour = Math.floor(endTotal / 60) % 24;
+  const endMinute = endTotal % 60;
+  const end = formatHM(endHour, endMinute);
+  if (card.daySpan > 1) {
+    return `Day${card.dayIndex + 1} ${start} → Day${card.dayIndex + card.daySpan} ${end}`;
+  }
+  return `${start} - ${end}`;
+}
+
+export function formatHM(hour: number, minute: number): string {
+  const h = ((hour % 24) + 24) % 24;
+  return `${String(h).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+}
+
+export const TIMELINE_DIMENSIONS = {
+  columnWidth: COLUMN_WIDTH,
+  hourWidth: HOUR_WIDTH,
+  dayStartHour: DAY_START_HOUR,
+  dayHoursVisible: DAY_HOURS_VISIBLE,
+} as const;
+
+export function snapTo30Min(minutes: number): number {
+  return Math.round(minutes / 30) * 30;
+}
+
+export function clampMinutesInColumn(minutes: number): number {
+  const max = DAY_HOURS_VISIBLE * 60;
+  return Math.max(0, Math.min(minutes, max - 30));
+}
+
+export function xToColumnMinutes(x: number): number {
+  return (x / HOUR_WIDTH) * 60;
+}
+
+export interface ColumnTimeResult {
+  startHour: number;
+  startMinute: number;
+}
+
+export function xToTime(xWithinColumn: number): ColumnTimeResult {
+  const raw = xToColumnMinutes(xWithinColumn);
+  const snapped = clampMinutesInColumn(snapTo30Min(raw));
+  return {
+    startHour: DAY_START_HOUR + Math.floor(snapped / 60),
+    startMinute: snapped % 60,
+  };
+}
+
+export function snapDurationMinutes(minutes: number, min = 30): number {
+  return Math.max(min, snapTo30Min(minutes));
+}

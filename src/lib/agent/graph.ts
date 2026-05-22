@@ -7,13 +7,12 @@ async function chatbotNode(state: State): Promise<Partial<State>> {
   const lastMessage = state.messages[state.messages.length - 1] ?? "";
   const { parseParamsFromResponse, stripParamsBlock, buildMessages, hasAllParams } =
     await import("./nodes/classifyIntent");
-  const { OpenAI } = await import("openai");
-
-  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  const { getLLMClient } = await import("./llm");
+  const openai = getLLMClient();
   const messages = buildMessages(lastMessage);
 
   const completion = await openai.chat.completions.create({
-    model: process.env.OPENAI_MODEL ?? "gpt-4o",
+    model: (await import("./llm")).getLLMModel(),
     messages: messages as Array<{ role: "system" | "user"; content: string }>,
   });
 
@@ -64,7 +63,7 @@ async function planningNode(state: State): Promise<Partial<State>> {
 
   const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
   const completion = await openai.chat.completions.create({
-    model: process.env.OPENAI_MODEL ?? "gpt-4o",
+    model: (await import("./llm")).getLLMModel(),
     messages: [{ role: "user", content: prompt }],
     response_format: { type: "json_object" },
   });
@@ -95,7 +94,7 @@ async function refinementNode(state: State): Promise<Partial<State>> {
 
   const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
   const completion = await openai.chat.completions.create({
-    model: process.env.OPENAI_MODEL ?? "gpt-4o",
+    model: (await import("./llm")).getLLMModel(),
     messages: [{ role: "user", content: prompt }],
     response_format: { type: "json_object" },
   });
