@@ -56,63 +56,68 @@ export async function POST(request: NextRequest) {
   const end = new Date(endDate);
   const totalDays = Math.round((end.getTime() - start.getTime()) / 86400000) + 1;
 
-  const trip = await prisma.tripPlan.create({
-    data: {
-      userId: session.user.id,
-      title,
-      destination,
-      startDate,
-      endDate,
-      totalDays: Math.max(totalDays, 1),
-      budget: budget ?? 0,
-      cards: cards?.length
-        ? {
-            create: cards.map((c: Record<string, unknown>) => ({
-              id: c.id as string,
-              title: c.title as string,
-              category: c.category as string,
-              dayIndex: c.dayIndex as number,
-              daySpan: (c.daySpan as number) ?? 1,
-              startHour: c.startHour as number,
-              startMinute: (c.startMinute as number) ?? 0,
-              durationMinutes: c.durationMinutes as number,
-              location: (c.location as string) ?? "",
-              description: (c.description as string) ?? "",
-              cost: (c.cost as number) ?? 0,
-              notes: (c.notes as string) ?? "",
-            })),
-          }
-        : undefined,
-      links: links?.length
-        ? {
-            create: links.map((l: Record<string, unknown>) => ({
-              id: l.id as string,
-              fromCardId: l.fromCardId as string,
-              toCardId: l.toCardId as string,
-            })),
-          }
-        : undefined,
-      messages: messages?.length
-        ? {
-            create: messages.map((m: Record<string, unknown>) => ({
-              id: m.id as string,
-              role: m.role as string,
-              content: m.content as string,
-              type: (m.type as string) ?? "text",
-              metadata: m.metadata ?? null,
-              timestamp: (m.timestamp as number) ?? 0,
-            })),
-          }
-        : undefined,
-    },
-    include: {
-      cards: true,
-      links: true,
-      messages: true,
-    },
-  });
+  try {
+    const trip = await prisma.tripPlan.create({
+      data: {
+        userId: session.user.id,
+        title,
+        destination,
+        startDate,
+        endDate,
+        totalDays: Math.max(totalDays, 1),
+        budget: budget ?? 0,
+        cards: cards?.length
+          ? {
+              create: cards.map((c: Record<string, unknown>) => ({
+                id: c.id as string,
+                title: c.title as string,
+                category: c.category as string,
+                dayIndex: c.dayIndex as number,
+                daySpan: (c.daySpan as number) ?? 1,
+                startHour: c.startHour as number,
+                startMinute: (c.startMinute as number) ?? 0,
+                durationMinutes: c.durationMinutes as number,
+                location: (c.location as string) ?? "",
+                description: (c.description as string) ?? "",
+                cost: (c.cost as number) ?? 0,
+                notes: (c.notes as string) ?? "",
+              })),
+            }
+          : undefined,
+        links: links?.length
+          ? {
+              create: links.map((l: Record<string, unknown>) => ({
+                id: l.id as string,
+                fromCardId: l.fromCardId as string,
+                toCardId: l.toCardId as string,
+              })),
+            }
+          : undefined,
+        messages: messages?.length
+          ? {
+              create: messages.map((m: Record<string, unknown>) => ({
+                id: m.id as string,
+                role: m.role as string,
+                content: m.content as string,
+                type: (m.type as string) ?? "text",
+                metadata: m.metadata ?? null,
+                timestamp: (m.timestamp as number) ?? 0,
+              })),
+            }
+          : undefined,
+      },
+      include: {
+        cards: true,
+        links: true,
+        messages: true,
+      },
+    });
 
-  return NextResponse.json({ trip: serializeTrip(trip) }, { status: 201 });
+    return NextResponse.json({ trip: serializeTrip(trip) }, { status: 201 });
+  } catch (err) {
+    console.error("[POST /api/trips] Create failed:", err);
+    return NextResponse.json({ error: "Failed to create trip" }, { status: 500 });
+  }
 }
 
 function serializeTrip(trip: {
