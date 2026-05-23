@@ -77,13 +77,13 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
   const { cardTopOffset } = useContext(TimelineContext);
 
   const isCrossDay = card.daySpan > 1;
-  const draggable = !isCrossDay;
-  const resizable = !isCrossDay;
+  // Use unique draggable id for cross-day segments so each segment is independently draggable
+  const dragId = isCrossDay ? `${card.id}::seg${segment.dayIndex}` : card.id;
+  // Resize handles only appear on first/last segment via isFirstSegment/isLastSegment
 
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
-      id: card.id,
-      disabled: !draggable,
+      id: dragId,
       data: {
         cardId: card.id,
         originalDayIndex: card.dayIndex,
@@ -105,8 +105,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
         ? "medium"
         : "narrow";
 
-  const timeLabel =
-    density === "narrow" ? formatHM(card.startHour, card.startMinute) : formatCardTimeLabel(card);
+  const timeLabel = formatCardTimeLabel(card);
 
   const showLeftAnchor = isSelected && segment.isFirstSegment;
   const showRightAnchor = isSelected && segment.isLastSegment;
@@ -240,7 +239,6 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
         onDoubleClick={handleDoubleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        title={density === "narrow" ? `${card.title} · ${card.location}` : undefined}
         style={{
           position: "absolute",
           left: segment.left,
@@ -250,11 +248,9 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           transform: dragTransform,
           zIndex: isDragging ? 50 : isSelected ? 5 : undefined,
           opacity: isDragging ? 0.85 : undefined,
-          touchAction: draggable ? "none" : undefined,
+          touchAction: "none",
         }}
-        className={`group overflow-hidden rounded-lg ${styles.bg} ${styles.border} ${segmentBorders} transition-shadow duration-150 hover:shadow-md ${
-          draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"
-        } ${
+        className={`group overflow-hidden rounded-lg ${styles.bg} ${styles.border} ${segmentBorders} transition-shadow duration-150 hover:shadow-md cursor-grab active:cursor-grabbing ${
           isDragging
             ? "shadow-xl"
             : isSelected
@@ -263,17 +259,48 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
         }`}
       >
         {density === "full" && (
+          <div className="flex h-full flex-col px-3 py-1.5">
+            <div className={`flex items-center gap-1.5 ${styles.accent}`}>
+              <CardCategoryIcon category={card.category} size={13} />
+              <span className="text-[11px] font-medium tabular-nums">
+                {timeLabel}
+              </span>
+              {card.cost > 0 && (
+                <span className="ml-auto text-[11px] font-medium opacity-70">
+                  ¥{card.cost}
+                </span>
+              )}
+            </div>
+            {isEditing ? (
+              <input
+                ref={editInputRef}
+                value={editTitle}
+                onChange={(e) => setEditTitle(e.target.value)}
+                onBlur={commitEdit}
+                onKeyDown={handleEditKeyDown}
+                onClick={(e) => e.stopPropagation()}
+                className={`mt-0.5 w-full truncate rounded border border-amber-400 bg-white px-1 text-sm font-semibold ${styles.text} outline-none`}
+              />
+            ) : (
+              <div className={`mt-0.5 truncate text-sm font-semibold ${styles.text}`}>
+                {card.title}
+              </div>
+            )}
+            {card.location && (
+              <div className="truncate text-[11px] text-[#8b7355]">
+                {card.location}
+              </div>
+            )}
+          </div>
+        )}
+
+        {density === "medium" && (
           <div className="flex h-full flex-col px-2.5 py-1.5">
             <div className={`flex items-center gap-1.5 ${styles.accent}`}>
               <CardCategoryIcon category={card.category} size={12} />
               <span className="text-[10px] font-medium tabular-nums">
                 {timeLabel}
               </span>
-              {card.cost > 0 && (
-                <span className="ml-auto text-[10px] font-medium opacity-70">
-                  ¥{card.cost}
-                </span>
-              )}
             </div>
             {isEditing ? (
               <input
@@ -298,7 +325,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           </div>
         )}
 
-        {density === "medium" && (
+        {density === "narrow" && (
           <div className="flex h-full flex-col px-2 py-1.5">
             <div className={`flex items-center gap-1 ${styles.accent}`}>
               <CardCategoryIcon category={card.category} size={11} />
@@ -322,24 +349,15 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           </div>
         )}
 
-        {density === "narrow" && (
-          <div className={`flex h-full items-center justify-center gap-1 px-1 ${styles.accent}`}>
-            <CardCategoryIcon category={card.category} size={11} />
-            {width >= 50 && (
-              <span className="text-[9px] tabular-nums">{timeLabel}</span>
-            )}
-          </div>
-        )}
-
         <CardAnchor side="left" visible={showLeftAnchor} />
         <CardAnchor side="right" visible={showRightAnchor} />
 
-        {resizable && segment.isFirstSegment && (
+        {segment.isFirstSegment && (
           <span className={styles.accent}>
             <ResizeHandle card={card} side="left" />
           </span>
         )}
-        {resizable && segment.isLastSegment && (
+        {segment.isLastSegment && (
           <span className={styles.accent}>
             <ResizeHandle card={card} side="right" />
           </span>

@@ -104,10 +104,10 @@ export const STACK_PRIORITY: CardCategory[] = [
 export const COLUMN_WIDTH = 400;
 export const DAY_HOURS_VISIBLE = 20;
 export const HOUR_WIDTH = COLUMN_WIDTH / DAY_HOURS_VISIBLE;
-export const CARD_MIN_WIDTH = 36;
-export const CARD_DEFAULT_HEIGHT = 56;
-export const CARD_ROW_GAP = 10;
+export const CARD_MIN_WIDTH = 80;
+export const CARD_DEFAULT_HEIGHT = 66;
+export const CARD_ROW_GAP = 8;
 export const CROSS_DAY_THRESHOLD = 0.2;
 
-export const DENSITY_FULL_MIN = 100;
-export const DENSITY_MEDIUM_MIN = 40;
+export const DENSITY_FULL_MIN = 220;
+export const DENSITY_MEDIUM_MIN = 120;

@@ -47,25 +47,16 @@ export interface CardSegment {
 }
 
 export function computeCardSegments(card: TravelCard, hourWidth = HOUR_WIDTH): CardSegment[] {
-  if (card.daySpan <= 1) {
-    const left = timeToX(card.startHour, card.startMinute, hourWidth);
-    const width = Math.max(durationToWidth(card.durationMinutes, hourWidth), CARD_MIN_WIDTH);
-    return [
-      {
-        dayIndex: card.dayIndex,
-        left,
-        width,
-        isFirstSegment: true,
-        isLastSegment: true,
-      },
-    ];
-  }
-
-  const segments: CardSegment[] = [];
   const startAbs = getStartAbsoluteMinutes(card);
   const endAbs = startAbs + card.durationMinutes;
+  // Compute actual day span from start/end absolute times
+  const startDay = card.dayIndex;
+  const endDayAbs = endAbs - 1; // last minute the card is active
+  const endDay = Math.floor(endDayAbs / (24 * 60));
+  const actualSpan = endDay - startDay + 1;
 
-  for (let i = 0; i < card.daySpan; i++) {
+  const segments: CardSegment[] = [];
+  for (let i = 0; i < actualSpan; i++) {
     const day = card.dayIndex + i;
     const dayWindowStartAbs = day * 24 * 60 + DAY_START_HOUR * 60;
     const dayWindowEndAbs = dayWindowStartAbs + DAY_HOURS_VISIBLE * 60;
@@ -83,11 +74,28 @@ export function computeCardSegments(card: TravelCard, hourWidth = HOUR_WIDTH): C
       left,
       width,
       isFirstSegment: i === 0,
-      isLastSegment: i === card.daySpan - 1,
+      isLastSegment: i === actualSpan - 1,
     });
   }
 
+  // Fallback for cards entirely outside visible windows
+  if (segments.length === 0) {
+    return [{
+      dayIndex: card.dayIndex,
+      left: timeToX(card.startHour, card.startMinute, hourWidth),
+      width: Math.max(durationToWidth(card.durationMinutes, hourWidth), CARD_MIN_WIDTH),
+      isFirstSegment: true,
+      isLastSegment: true,
+    }];
+  }
+
   return segments;
+}
+
+export function computeDaySpan(card: Pick<TravelCard, "dayIndex" | "startHour" | "startMinute" | "durationMinutes">): number {
+  const endTotal = card.startHour * 60 + card.startMinute + card.durationMinutes;
+  const endDay = card.dayIndex + Math.floor(endTotal / (24 * 60));
+  return endDay - card.dayIndex + 1;
 }
 
 export function formatCardTimeLabel(card: TravelCard): string {

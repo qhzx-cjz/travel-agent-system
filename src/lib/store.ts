@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { TravelCard, CardLink, ChatMessage, HistorySnapshot, TripSummary } from "@/lib/types";
+import { computeDaySpan } from "@/lib/utils/time";
 
 const PERSIST_KEY = "trip-store-v1";
 
@@ -186,9 +187,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   moveCard: (id, newDay, newStartHour, newStartMinute) => {
     get().pushHistory();
     set((s) => ({
-      cards: s.cards.map((c) =>
-        c.id === id ? { ...c, dayIndex: newDay, startHour: newStartHour, startMinute: newStartMinute } : c,
-      ),
+      cards: s.cards.map((c) => {
+        if (c.id !== id) return c;
+        const updated = { ...c, dayIndex: newDay, startHour: newStartHour, startMinute: newStartMinute };
+        const daySpan = computeDaySpan(updated);
+        return { ...updated, daySpan };
+      }),
     }));
     get().scheduleSync();
   },
@@ -196,9 +200,11 @@ export const useAppStore = create<AppState>((set, get) => ({
   resizeCard: (id, newDurationMinutes) => {
     get().pushHistory();
     set((s) => ({
-      cards: s.cards.map((c) =>
-        c.id === id ? { ...c, durationMinutes: newDurationMinutes } : c,
-      ),
+      cards: s.cards.map((c) => {
+        if (c.id !== id) return c;
+        const daySpan = computeDaySpan({ ...c, durationMinutes: newDurationMinutes });
+        return { ...c, durationMinutes: newDurationMinutes, daySpan };
+      }),
     }));
     get().scheduleSync();
   },
