@@ -115,8 +115,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ trip: serializeTrip(trip) }, { status: 201 });
   } catch (err) {
-    console.error("[POST /api/trips] Create failed:", err);
-    return NextResponse.json({ error: "Failed to create trip" }, { status: 500 });
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("[POST /api/trips] Create failed:", message, err);
+    return NextResponse.json({ error: "Failed to create trip", detail: message }, { status: 500 });
   }
 }
 

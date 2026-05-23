@@ -127,9 +127,7 @@ export function ChatPanel() {
                     m.id === assistantMsgId
                       ? {
                           ...m,
-                          type: "param_card",
-                          metadata: { extractedParams: parsed.params },
-                          content: m.content,
+                          metadata: { ...m.metadata, extractedParams: parsed.params },
                         }
                       : m,
                   ),
@@ -227,6 +225,18 @@ export function ChatPanel() {
         </button>
       </div>
       <MessageList messages={messages} onRetry={handleRetry} />
+      {isStreaming && (
+        <div className="mx-4 mb-3 flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 shadow-sm backdrop-blur-sm">
+          <div className="flex items-center gap-1">
+            <span className="h-2 w-2 animate-bounce rounded-full bg-amber-400 [animation-delay:0ms]" />
+            <span className="h-2 w-2 animate-bounce rounded-full bg-amber-500 [animation-delay:150ms]" />
+            <span className="h-2 w-2 animate-bounce rounded-full bg-amber-600 [animation-delay:300ms]" />
+          </div>
+          <span className="text-sm font-medium text-[#8b7355]">
+            AI 正在为您规划行程...
+          </span>
+        </div>
+      )}
       <ChatInput onSend={handleSend} disabled={isStreaming} />
     </aside>
   );

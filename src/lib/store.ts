@@ -142,6 +142,19 @@ export const useAppStore = create<AppState>((set, get) => ({
       history: [],
       historyIndex: -1,
     });
+    const state = get();
+    persistState({
+      tripId: state.tripId,
+      tripTitle: state.tripTitle,
+      destination: state.destination,
+      startDate: state.startDate,
+      endDate: state.endDate,
+      budget: state.budget,
+      cards: state.cards,
+      links: state.links,
+      messages: state.messages,
+      isChatCollapsed: state.isChatCollapsed,
+    });
     get().syncToServer();
   },
 
@@ -417,7 +430,8 @@ export const useAppStore = create<AppState>((set, get) => ({
               }
               get().fetchTripList();
             } else {
-              console.error("[syncToServer] fallback POST failed:", postRes.status);
+              const detail = await postRes.json().catch(() => ({}));
+              console.error("[syncToServer] fallback POST failed:", postRes.status, detail);
             }
           } else {
             console.error("[syncToServer] PUT failed:", putRes.status);
@@ -438,7 +452,8 @@ export const useAppStore = create<AppState>((set, get) => ({
           }
           get().fetchTripList();
         } else {
-          console.error("[syncToServer] POST failed:", res.status);
+          const detail = await res.json().catch(() => ({}));
+          console.error("[syncToServer] POST failed:", res.status, detail);
         }
       }
     } catch (err) {
@@ -489,6 +504,15 @@ export const useAppStore = create<AppState>((set, get) => ({
       if (!trips.length) return;
 
       const latest = trips[0];
+
+      // If local has a different tripId from server's latest, keep local
+      // (local trip was modified by AI but not yet synced to server)
+      if (local?.tripId && local.tripId !== latest.id) {
+        // Try to sync local trip to server (it may be newer)
+        get().syncToServer();
+        return;
+      }
+
       const detailRes = await fetch(`/api/trips/${latest.id}`);
       if (!detailRes.ok) {
         console.error("[loadFromServer] GET trip detail failed:", detailRes.status);
@@ -497,7 +521,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       const detail = await detailRes.json();
       if (!detail.trip) return;
 
-      // Server data wins
+      // Server data wins for same trip or when no local trip
       const serverState = {
         tripId: detail.trip.id as string,
         tripTitle: detail.trip.title as string,
