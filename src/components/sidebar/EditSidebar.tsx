@@ -23,17 +23,17 @@ export function EditSidebar() {
 
   return (
     <div
-      className={`flex h-full flex-col border-l border-[#e5e0d8] bg-white transition-all duration-200 ${
+      className={`flex h-full flex-col border-l border-black/[0.06] bg-white/90 backdrop-blur-xl transition-all duration-200 ${
         isSidebarOpen && card ? "w-[340px]" : "w-0 overflow-hidden"
       }`}
     >
       {isSidebarOpen && card ? (
         <>
-          <div className="flex items-center justify-between border-b border-[#e5e0d8] px-5 py-3">
-            <h3 className="text-sm font-semibold text-[#1a1a1a]">编辑行程</h3>
+          <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-3">
+            <h3 className="text-sm font-semibold text-[#1D1D1F]">编辑行程</h3>
             <button
               onClick={closeSidebar}
-              className="rounded-lg p-1 text-[#8b7355] transition-colors hover:bg-[#f5f0e8] hover:text-[#5c4a2e]"
+              className="rounded-lg p-1 text-[#616161] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F]"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18" />

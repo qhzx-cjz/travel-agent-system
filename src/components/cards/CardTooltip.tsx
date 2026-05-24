@@ -13,45 +13,43 @@ interface CardTooltipProps {
 export function CardTooltip({ card, rect, visible }: CardTooltipProps) {
   if (!visible || !rect) return null;
 
-  const tooltipWidth = 180;
-  const tooltipHeight = 110;
+  const tooltipWidth = 190;
+  const tooltipHeight = 120;
 
   let left = rect.left + rect.width / 2 - tooltipWidth / 2;
-  // Clamp to viewport
   if (left < 8) left = 8;
   if (left + tooltipWidth > window.innerWidth - 8) {
     left = window.innerWidth - tooltipWidth - 8;
   }
 
-  // Prefer above; fallback below
   const aboveY = rect.top - tooltipHeight - 6;
   const belowY = rect.bottom + 6;
   const top = aboveY >= 8 ? aboveY : belowY;
 
   return (
     <div
-      className="pointer-events-none fixed z-[100] rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-xs shadow-lg"
+      className="pointer-events-none fixed z-[100] rounded-xl acrylic-card animate-scale-in px-3.5 py-2.5 text-xs"
       style={{ left, top, width: tooltipWidth }}
     >
-      <div className="mb-1 font-semibold text-[#0f172a] truncate">
+      <div className="mb-1.5 font-semibold text-[#1D1D1F] truncate">
         {card.title}
       </div>
       <div className="space-y-0.5">
         <div className="flex justify-between">
-          <span className="text-[#8b7355]">分类</span>
-          <span className="text-[#5c4a2e]">{CATEGORY_LABELS[card.category]}</span>
+          <span className="text-[#8E8E93]">分类</span>
+          <span className="text-[#616161]">{CATEGORY_LABELS[card.category]}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#8b7355]">时间</span>
-          <span className="text-[#5c4a2e] tabular-nums">{formatCardTimeLabel(card)}</span>
+          <span className="text-[#8E8E93]">时间</span>
+          <span className="text-[#616161] tabular-nums">{formatCardTimeLabel(card)}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#8b7355]">地点</span>
-          <span className="text-[#5c4a2e] truncate max-w-[120px]">{card.location || "—"}</span>
+          <span className="text-[#8E8E93]">地点</span>
+          <span className="text-[#616161] truncate max-w-[120px]">{card.location || "—"}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#8b7355]">花费</span>
-          <span className="text-[#5c4a2e]">{card.cost > 0 ? `¥${card.cost.toLocaleString()}` : "免费"}</span>
+          <span className="text-[#8E8E93]">花费</span>
+          <span className="text-[#616161]">{card.cost > 0 ? `¥${card.cost.toLocaleString()}` : "免费"}</span>
         </div>
       </div>
     </div>

@@ -180,24 +180,24 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
       <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
         {/* Title */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">标题</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">标题</label>
           <input
             value={title}
             onChange={(e) => handleChange("title", e.target.value, setTitle)}
-            className="w-full rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-sm text-[#1a1a1a] placeholder-[#c4b99a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="行程标题"
           />
         </div>
 
         {/* Category */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">分类</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">分类</label>
           <select
             value={category}
             onChange={(e) =>
               handleChange("category", e.target.value as CardCategory, setCategory)
             }
-            className="w-full rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-sm text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
           >
             {CATEGORY_OPTIONS.map((cat) => (
               <option key={cat} value={cat}>
@@ -209,13 +209,13 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
 
         {/* Day */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">开始日期</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">开始日期</label>
           <select
             value={dayIndex}
             onChange={(e) =>
               handleChange("dayIndex", Number(e.target.value), setDayIndex)
             }
-            className="w-full rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-sm text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
           >
             {days.map((d) => (
               <option key={d} value={d}>
@@ -227,14 +227,14 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
 
         {/* Start time */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">开始时间</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">开始时间</label>
           <div className="flex items-center gap-2">
             <select
               value={startHour}
               onChange={(e) =>
                 handleStartTimeChange(Number(e.target.value), startMinute)
               }
-              className="flex-1 rounded-lg border border-[#e5e0d8] bg-white px-2 py-2 text-sm text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+              className="flex-1 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               {Array.from({ length: 25 }, (_, i) => i + 6).map((h) => (
                 <option key={h} value={h}>
@@ -242,13 +242,13 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
                 </option>
               ))}
             </select>
-            <span className="text-sm text-[#8b7355]">:</span>
+            <span className="text-sm text-[#616161]">:</span>
             <select
               value={startMinute}
               onChange={(e) =>
                 handleStartTimeChange(startHour, Number(e.target.value))
               }
-              className="w-20 rounded-lg border border-[#e5e0d8] bg-white px-2 py-2 text-sm text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+              className="w-20 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               <option value={0}>00</option>
               <option value={30}>30</option>
@@ -258,7 +258,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
 
         {/* End time */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">
+          <label className="mb-1 block text-xs font-medium text-[#616161]">
             结束时间 · {endDayDisplay}
           </label>
           <div className="flex items-center gap-2">
@@ -267,7 +267,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
               onChange={(e) =>
                 handleEndTimeChange(Number(e.target.value), endHour, endMinute)
               }
-              className="w-22 rounded-lg border border-[#e5e0d8] bg-white px-2 py-2 text-xs text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+              className="w-22 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-xs text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               {Array.from({ length: Math.max(endDayOffset + 2, 4) }, (_, i) => i).map((d) => (
                 <option key={d} value={d}>
@@ -280,7 +280,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
               onChange={(e) =>
                 handleEndTimeChange(endDayOffset, Number(e.target.value), endMinute)
               }
-              className="flex-1 rounded-lg border border-[#e5e0d8] bg-white px-2 py-2 text-sm text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+              className="flex-1 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               {Array.from({ length: 24 }, (_, i) => i).map((h) => (
                 <option key={h} value={h}>
@@ -288,13 +288,13 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
                 </option>
               ))}
             </select>
-            <span className="text-sm text-[#8b7355]">:</span>
+            <span className="text-sm text-[#616161]">:</span>
             <select
               value={endMinute}
               onChange={(e) =>
                 handleEndTimeChange(endDayOffset, endHour, Number(e.target.value))
               }
-              className="w-20 rounded-lg border border-[#e5e0d8] bg-white px-2 py-2 text-sm text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+              className="w-20 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               <option value={0}>00</option>
               <option value={30}>30</option>
@@ -304,7 +304,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
 
         {/* Duration */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">
+          <label className="mb-1 block text-xs font-medium text-[#616161]">
             持续时间（{durationMinutes} 分钟）
           </label>
           <input
@@ -314,9 +314,9 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
             step={30}
             value={durationMinutes}
             onChange={(e) => handleDurationChange(Number(e.target.value))}
-            className="w-full accent-amber-400"
+            className="w-full accent-[#0078D4]"
           />
-          <div className="mt-0.5 text-xs text-[#c4b99a]">
+          <div className="mt-0.5 text-xs text-[#8E8E93]">
             {formatHM(startHour, startMinute)} — {formatHM(endHour, endMinute)}
             {endDayOffset > 0 ? ` (+${endDayOffset}天)` : ""}
             {endHour >= 24 ? " (次日)" : ""}
@@ -325,18 +325,18 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
 
         {/* Location */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">地点</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">地点</label>
           <input
             value={location}
             onChange={(e) => handleChange("location", e.target.value, setLocation)}
-            className="w-full rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-sm text-[#1a1a1a] placeholder-[#c4b99a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="地点名称"
           />
         </div>
 
         {/* Cost */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">花费 (¥)</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">花费 (¥)</label>
           <input
             type="number"
             min={0}
@@ -344,38 +344,38 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
             onChange={(e) =>
               handleChange("cost", Math.max(0, Number(e.target.value)), setCost)
             }
-            className="w-full rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-sm text-[#1a1a1a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="0"
           />
         </div>
 
         {/* Description */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">描述</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">描述</label>
           <textarea
             value={description}
             onChange={(e) => handleChange("description", e.target.value, setDescription)}
             rows={3}
-            className="w-full resize-none rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-sm text-[#1a1a1a] placeholder-[#c4b99a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+            className="w-full resize-none rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="简短描述"
           />
         </div>
 
         {/* Notes */}
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#8b7355]">备注</label>
+          <label className="mb-1 block text-xs font-medium text-[#616161]">备注</label>
           <textarea
             value={notes}
             onChange={(e) => handleChange("notes", e.target.value, setNotes)}
             rows={2}
-            className="w-full resize-none rounded-lg border border-[#e5e0d8] bg-white px-3 py-2 text-sm text-[#1a1a1a] placeholder-[#c4b99a] focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+            className="w-full resize-none rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="备注信息"
           />
         </div>
       </div>
 
       {/* Delete button */}
-      <div className="border-t border-[#e5e0d8] px-5 py-3">
+      <div className="border-t border-black/[0.06] px-5 py-3">
         <button
           onClick={handleDelete}
           className="w-full rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-100"

@@ -28,43 +28,49 @@ interface TravelCardProps {
 
 const CATEGORY_STYLES: Record<
   CardCategory,
-  { bg: string; border: string; text: string; accent: string }
+  { bg: string; border: string; text: string; accent: string; bar: string }
 > = {
   transport: {
-    bg: "bg-blue-50",
-    border: "border-blue-300",
+    bg: "bg-blue-50/80",
+    border: "border-blue-200",
     text: "text-blue-900",
     accent: "text-blue-600",
+    bar: "bg-blue-400",
   },
   sightseeing: {
-    bg: "bg-green-50",
-    border: "border-green-300",
-    text: "text-green-900",
-    accent: "text-green-600",
+    bg: "bg-emerald-50/80",
+    border: "border-emerald-200",
+    text: "text-emerald-900",
+    accent: "text-emerald-600",
+    bar: "bg-emerald-400",
   },
   dining: {
-    bg: "bg-orange-50",
-    border: "border-orange-300",
+    bg: "bg-orange-50/80",
+    border: "border-orange-200",
     text: "text-orange-900",
     accent: "text-orange-600",
+    bar: "bg-orange-400",
   },
   accommodation: {
-    bg: "bg-purple-50",
-    border: "border-purple-300",
+    bg: "bg-purple-50/80",
+    border: "border-purple-200",
     text: "text-purple-900",
     accent: "text-purple-600",
+    bar: "bg-purple-400",
   },
   shopping: {
-    bg: "bg-pink-50",
-    border: "border-pink-300",
+    bg: "bg-pink-50/80",
+    border: "border-pink-200",
     text: "text-pink-900",
     accent: "text-pink-600",
+    bar: "bg-pink-400",
   },
   other: {
-    bg: "bg-gray-50",
-    border: "border-gray-300",
-    text: "text-gray-900",
-    accent: "text-gray-600",
+    bg: "bg-gray-50/80",
+    border: "border-gray-200",
+    text: "text-gray-800",
+    accent: "text-gray-500",
+    bar: "bg-gray-300",
   },
 };
 
@@ -250,11 +256,11 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           opacity: isDragging ? 0.85 : undefined,
           touchAction: "none",
         }}
-        className={`group overflow-hidden rounded-lg ${styles.bg} ${styles.border} ${segmentBorders} transition-shadow duration-150 hover:shadow-md cursor-grab active:cursor-grabbing ${
+        className={`group overflow-hidden rounded-lg ${styles.bg} ${styles.border} ${segmentBorders} card-lift backdrop-blur-sm cursor-grab active:cursor-grabbing ${
           isDragging
-            ? "shadow-xl"
+            ? "shadow-xl opacity-90"
             : isSelected
-              ? "ring-2 ring-amber-400 shadow-md"
+              ? "ring-2 ring-[#0078D4] shadow-md"
               : "shadow-sm"
         }`}
       >
@@ -279,7 +285,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
                 onBlur={commitEdit}
                 onKeyDown={handleEditKeyDown}
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-0.5 w-full truncate rounded border border-amber-400 bg-white px-1 text-sm font-semibold ${styles.text} outline-none`}
+                className={`mt-0.5 w-full truncate rounded border-[#0078D4] bg-white px-1 text-sm font-semibold ${styles.text} outline-none focus-ring`}
               />
             ) : (
               <div className={`mt-0.5 truncate text-sm font-semibold ${styles.text}`}>
@@ -287,7 +293,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
               </div>
             )}
             {card.location && (
-              <div className="truncate text-[11px] text-[#8b7355]">
+              <div className="truncate text-[11px] text-[#616161]">
                 {card.location}
               </div>
             )}
@@ -310,7 +316,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
                 onBlur={commitEdit}
                 onKeyDown={handleEditKeyDown}
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-0.5 w-full truncate rounded border border-amber-400 bg-white px-1 text-xs font-semibold ${styles.text} outline-none`}
+                className={`mt-0.5 w-full truncate rounded border-[#0078D4] bg-white px-1 text-xs font-semibold ${styles.text} outline-none focus-ring`}
               />
             ) : (
               <div className={`mt-0.5 truncate text-xs font-semibold ${styles.text}`}>
@@ -318,7 +324,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
               </div>
             )}
             {card.location && (
-              <div className="truncate text-[10px] text-[#8b7355]">
+              <div className="truncate text-[10px] text-[#616161]">
                 {card.location}
               </div>
             )}
@@ -339,7 +345,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
                 onBlur={commitEdit}
                 onKeyDown={handleEditKeyDown}
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-0.5 w-full truncate rounded border border-amber-400 bg-white px-1 text-[11px] font-semibold ${styles.text} outline-none`}
+                className={`mt-0.5 w-full truncate rounded border-[#0078D4] bg-white px-1 text-[11px] font-semibold ${styles.text} outline-none focus-ring`}
               />
             ) : (
               <div className={`mt-0.5 truncate text-[11px] font-semibold ${styles.text}`}>

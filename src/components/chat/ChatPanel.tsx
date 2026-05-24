@@ -196,10 +196,10 @@ export function ChatPanel() {
 
   if (isChatCollapsed) {
     return (
-      <aside className="flex w-10 shrink-0 flex-col items-center border-r border-[#e5e0d8] bg-white py-3 transition-all duration-200">
+      <aside className="flex w-10 shrink-0 flex-col items-center border-r border-black/[0.06] bg-[#F5F5F7]/80 py-3 transition-all duration-200">
         <button
           onClick={toggleChat}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8b7355] hover:bg-amber-50 hover:text-amber-700"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#616161] hover:bg-[#0078D4]/10 hover:text-[#0078D4] transition-colors duration-200"
           title="展开对话面板"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
@@ -211,12 +211,12 @@ export function ChatPanel() {
   }
 
   return (
-    <aside className="flex w-[360px] shrink-0 flex-col border-r border-[#e5e0d8] bg-white transition-all duration-200">
-      <div className="flex items-center justify-between border-b border-[#e5e0d8] px-2 py-1.5">
+    <aside className="flex w-[360px] shrink-0 flex-col border-r border-black/[0.06] bg-[#F5F5F7]/80 backdrop-blur-xl transition-all duration-200">
+      <div className="flex items-center justify-between border-b border-black/[0.06] px-2 py-1.5">
         <TripSelector />
         <button
           onClick={toggleChat}
-          className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#8b7355] hover:bg-amber-50 hover:text-amber-700"
+          className="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#616161] hover:bg-[#0078D4]/10 hover:text-[#0078D4] transition-colors duration-200"
           title="收起对话面板"
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
@@ -226,13 +226,13 @@ export function ChatPanel() {
       </div>
       <MessageList messages={messages} onRetry={handleRetry} />
       {isStreaming && (
-        <div className="mx-4 mb-3 flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 shadow-sm backdrop-blur-sm">
+        <div className="mx-4 mb-3 flex items-center gap-3 rounded-xl border border-[#0078D4]/15 bg-[#0078D4]/5 px-4 py-3 shadow-sm backdrop-blur-sm">
           <div className="flex items-center gap-1">
-            <span className="h-2 w-2 animate-bounce rounded-full bg-amber-400 [animation-delay:0ms]" />
-            <span className="h-2 w-2 animate-bounce rounded-full bg-amber-500 [animation-delay:150ms]" />
-            <span className="h-2 w-2 animate-bounce rounded-full bg-amber-600 [animation-delay:300ms]" />
+            <span className="h-2 w-2 animate-bounce rounded-full bg-[#0078D4]/50 [animation-delay:0ms]" />
+            <span className="h-2 w-2 animate-bounce rounded-full bg-[#0078D4]/70 [animation-delay:150ms]" />
+            <span className="h-2 w-2 animate-bounce rounded-full bg-[#0078D4] [animation-delay:300ms]" />
           </div>
-          <span className="text-sm font-medium text-[#8b7355]">
+          <span className="text-sm font-medium text-[#0078D4]">
             AI 正在为您规划行程...
           </span>
         </div>

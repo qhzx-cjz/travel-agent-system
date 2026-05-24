@@ -21,13 +21,13 @@ export function ParamCard({ params }: ParamCardProps) {
   if (entries.length === 0) return null;
 
   return (
-    <div className="max-w-[85%] rounded-2xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
-      <p className="mb-2.5 text-xs font-semibold text-amber-700">已识别的行程参数</p>
+    <div className="max-w-[85%] rounded-2xl border border-[#0078D4]/15 bg-[#0078D4]/3 p-4 shadow-sm backdrop-blur-sm">
+      <p className="mb-2.5 text-xs font-semibold text-[#0078D4]">已识别的行程参数</p>
       <div className="space-y-2">
         {entries.map(([key, value]) => (
           <div key={key} className="flex items-baseline gap-2 text-sm">
-            <span className="shrink-0 text-xs text-amber-500">{LABELS[key]}</span>
-            <span className="font-medium text-[#5c4a2e]">
+            <span className="shrink-0 text-xs text-[#0078D4]/70">{LABELS[key]}</span>
+            <span className="font-medium text-[#1D1D1F]">
               {Array.isArray(value) ? (value as string[]).join("、") : String(value)}
             </span>
           </div>

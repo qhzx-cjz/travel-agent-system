@@ -61,7 +61,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   });
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden">
+    <div className="flex h-screen flex-col">
       <Toolbar />
       <div className="flex flex-1 overflow-hidden">{children}</div>
       <StatusBar />

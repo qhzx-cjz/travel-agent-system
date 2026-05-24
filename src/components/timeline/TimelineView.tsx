@@ -150,7 +150,7 @@ export function TimelineView() {
       <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
         <div
           ref={containerRef}
-          className="flex flex-1 overflow-hidden bg-[#faf9f6]"
+          className="flex flex-1 overflow-hidden bg-[#F5F5F7]"
         >
           {cards.length === 0 ? (
             <EmptyState isLoading={isStreaming} />

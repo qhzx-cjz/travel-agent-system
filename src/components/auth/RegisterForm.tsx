@@ -46,12 +46,12 @@ export function RegisterForm({ onSwitchToLogin }: RegisterFormProps) {
       <InputField label="邮箱" type="email" value={email} onChange={setEmail} placeholder="user@example.com" icon="mail" />
       <InputField label="密码" type="password" value={password} onChange={setPassword} placeholder="至少 8 位，含字母和数字" icon="lock" />
       <InputField label="确认密码" type="password" value={confirmPassword} onChange={setConfirmPassword} placeholder="再次输入密码" icon="lock" />
-      <button type="submit" disabled={loading} className="w-full rounded-xl bg-amber-500 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-amber-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
+      <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#0078D4] py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#106EBE] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
         {loading ? "注册中..." : "创建账号"}
       </button>
-      <p className="text-center text-sm text-[#8b7355]">
+      <p className="text-center text-sm text-[#616161]">
         已有账号？{" "}
-        <button type="button" onClick={onSwitchToLogin} className="font-medium text-amber-600 underline underline-offset-2 transition-colors hover:text-amber-700">去登录</button>
+        <button type="button" onClick={onSwitchToLogin} className="font-medium text-[#0078D4] underline underline-offset-2 transition-colors hover:text-[#106EBE]">去登录</button>
       </p>
     </form>
   );

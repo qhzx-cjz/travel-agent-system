@@ -4,15 +4,15 @@ interface EmptyStateProps {
 
 export function EmptyState({ isLoading = false }: EmptyStateProps) {
   return (
-    <div className="flex flex-1 items-center justify-center bg-[#faf9f6]">
+    <div className="flex flex-1 items-center justify-center bg-[#F5F5F7]">
       <div className="flex max-w-sm flex-col items-center text-center">
-        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100">
+        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0078D4]/10">
           {isLoading ? (
             <div className="flex items-center gap-1.5">
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="h-2.5 w-2.5 rounded-full bg-amber-500"
+                  className="h-2.5 w-2.5 rounded-full bg-[#0078D4]"
                   style={{ animation: `bounce 0.6s ${i * 0.15}s infinite ease-in-out` }}
                 />
               ))}
@@ -23,7 +23,7 @@ export function EmptyState({ isLoading = false }: EmptyStateProps) {
               height="32"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#d97706"
+              stroke="#0078D4"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -33,10 +33,10 @@ export function EmptyState({ isLoading = false }: EmptyStateProps) {
             </svg>
           )}
         </div>
-        <h3 className="mb-1.5 text-base font-semibold text-[#1a1a1a]">
+        <h3 className="mb-1.5 text-base font-semibold text-[#1D1D1F]">
           {isLoading ? "正在为你规划行程..." : "还没有行程"}
         </h3>
-        <p className="text-sm leading-relaxed text-[#8b7355]">
+        <p className="text-sm leading-relaxed text-[#616161]">
           {isLoading
             ? "AI 正在根据你的需求生成最优行程方案"
             : (
