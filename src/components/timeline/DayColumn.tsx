@@ -115,7 +115,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
 
   return (
     <div
-      className="relative shrink-0 border-r border-black/[0.06]"
+      className="relative shrink-0 border-r border-black/[0.08]"
       style={{ width: columnWidth }}
     >
       <DayHeader
@@ -146,7 +146,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
       <div
         className="pointer-events-none absolute inset-x-0 top-12 bottom-0"
         style={{
-          backgroundImage: `repeating-linear-gradient(to right, transparent 0, transparent ${hourWidth * 2 - 1}px, rgba(0,0,0,0.04) ${hourWidth * 2 - 1}px, rgba(0,0,0,0.04) ${hourWidth * 2}px)`,
+          backgroundImage: `repeating-linear-gradient(to right, transparent 0, transparent ${hourWidth * 2 - 1}px, rgba(0,0,0,0.06) ${hourWidth * 2 - 1}px, rgba(0,0,0,0.06) ${hourWidth * 2}px)`,
           opacity: 0.4,
         }}
       />

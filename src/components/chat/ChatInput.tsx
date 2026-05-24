@@ -36,7 +36,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
   };
 
   return (
-    <div className="flex items-end gap-2 border-t border-black/[0.06] bg-white/70 backdrop-blur-xl p-4">
+    <div className="flex items-end gap-2 border-t border-black/[0.08] bg-white/70 backdrop-blur-xl p-4">
       <textarea
         ref={textareaRef}
         value={input}
@@ -45,7 +45,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         placeholder="描述你的旅行需求..."
         rows={1}
         disabled={disabled}
-        className="flex-1 resize-none rounded-xl border border-black/[0.08] bg-[#F5F5F7]/80 px-4 py-2.5 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] transition-all focus:border-[#0078D4]/30 focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10 disabled:opacity-50"
+        className="flex-1 resize-none rounded-xl border border-black/[0.10] bg-[#F5F5F7]/80 px-4 py-2.5 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] transition-all focus:border-[#0078D4]/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10 disabled:opacity-50"
       />
       <button
         onClick={handleSend}

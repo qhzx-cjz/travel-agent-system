@@ -265,7 +265,43 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
         }`}
       >
         {density === "full" && (
-          <div className="flex h-full flex-col px-3 py-1.5">
+          <div className="flex h-full flex-col px-3 py-2">
+            <div className={`flex items-center gap-1.5 ${styles.accent}`}>
+              <CardCategoryIcon category={card.category} size={14} />
+              <span className="text-xs font-medium tabular-nums">
+                {timeLabel}
+              </span>
+              {card.cost > 0 && (
+                <span className="ml-auto text-xs font-medium opacity-70">
+                  ¥{card.cost}
+                </span>
+              )}
+            </div>
+            {isEditing ? (
+              <input
+                ref={editInputRef}
+                value={editTitle}
+                onChange={(e) => setEditTitle(e.target.value)}
+                onBlur={commitEdit}
+                onKeyDown={handleEditKeyDown}
+                onClick={(e) => e.stopPropagation()}
+                className={`mt-1 w-full truncate rounded border-[#0078D4] bg-white px-1 text-sm font-semibold ${styles.text} outline-none focus-ring`}
+              />
+            ) : (
+              <div className={`mt-1 truncate text-sm font-semibold ${styles.text}`}>
+                {card.title}
+              </div>
+            )}
+            {card.location && (
+              <div className="truncate text-xs text-[#616161]">
+                {card.location}
+              </div>
+            )}
+          </div>
+        )}
+
+        {density === "medium" && (
+          <div className="flex h-full flex-col px-2.5 py-2">
             <div className={`flex items-center gap-1.5 ${styles.accent}`}>
               <CardCategoryIcon category={card.category} size={13} />
               <span className="text-[11px] font-medium tabular-nums">
@@ -285,10 +321,10 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
                 onBlur={commitEdit}
                 onKeyDown={handleEditKeyDown}
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-0.5 w-full truncate rounded border-[#0078D4] bg-white px-1 text-sm font-semibold ${styles.text} outline-none focus-ring`}
+                className={`mt-1 w-full truncate rounded border-[#0078D4] bg-white px-1 text-xs font-semibold ${styles.text} outline-none focus-ring`}
               />
             ) : (
-              <div className={`mt-0.5 truncate text-sm font-semibold ${styles.text}`}>
+              <div className={`mt-1 truncate text-xs font-semibold ${styles.text}`}>
                 {card.title}
               </div>
             )}
@@ -300,13 +336,11 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           </div>
         )}
 
-        {density === "medium" && (
-          <div className="flex h-full flex-col px-2.5 py-1.5">
-            <div className={`flex items-center gap-1.5 ${styles.accent}`}>
+        {density === "narrow" && (
+          <div className="flex h-full flex-col px-2 py-2">
+            <div className={`flex items-center gap-1 ${styles.accent}`}>
               <CardCategoryIcon category={card.category} size={12} />
-              <span className="text-[10px] font-medium tabular-nums">
-                {timeLabel}
-              </span>
+              <span className="text-[11px] tabular-nums">{timeLabel}</span>
             </div>
             {isEditing ? (
               <input
@@ -320,35 +354,6 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
               />
             ) : (
               <div className={`mt-0.5 truncate text-xs font-semibold ${styles.text}`}>
-                {card.title}
-              </div>
-            )}
-            {card.location && (
-              <div className="truncate text-[10px] text-[#616161]">
-                {card.location}
-              </div>
-            )}
-          </div>
-        )}
-
-        {density === "narrow" && (
-          <div className="flex h-full flex-col px-2 py-1.5">
-            <div className={`flex items-center gap-1 ${styles.accent}`}>
-              <CardCategoryIcon category={card.category} size={11} />
-              <span className="text-[10px] tabular-nums">{timeLabel}</span>
-            </div>
-            {isEditing ? (
-              <input
-                ref={editInputRef}
-                value={editTitle}
-                onChange={(e) => setEditTitle(e.target.value)}
-                onBlur={commitEdit}
-                onKeyDown={handleEditKeyDown}
-                onClick={(e) => e.stopPropagation()}
-                className={`mt-0.5 w-full truncate rounded border-[#0078D4] bg-white px-1 text-[11px] font-semibold ${styles.text} outline-none focus-ring`}
-              />
-            ) : (
-              <div className={`mt-0.5 truncate text-[11px] font-semibold ${styles.text}`}>
                 {card.title}
               </div>
             )}

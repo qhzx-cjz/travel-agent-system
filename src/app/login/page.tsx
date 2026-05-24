@@ -34,7 +34,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white/85 backdrop-blur-xl shadow-md animate-fade-in">
+        <div className="overflow-hidden rounded-2xl border border-black/[0.10] bg-white/85 backdrop-blur-xl shadow-md animate-fade-in">
           <div className="flex">
             <button
               onClick={() => setTab("login")}

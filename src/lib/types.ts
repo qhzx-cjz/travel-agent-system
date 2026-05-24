@@ -105,7 +105,7 @@ export const COLUMN_WIDTH = 400;
 export const DAY_HOURS_VISIBLE = 20;
 export const HOUR_WIDTH = COLUMN_WIDTH / DAY_HOURS_VISIBLE;
 export const CARD_MIN_WIDTH = 80;
-export const CARD_DEFAULT_HEIGHT = 66;
+export const CARD_DEFAULT_HEIGHT = 72;
 export const CARD_ROW_GAP = 8;
 export const CROSS_DAY_THRESHOLD = 0.2;
 

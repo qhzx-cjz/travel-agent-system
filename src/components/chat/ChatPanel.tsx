@@ -196,7 +196,7 @@ export function ChatPanel() {
 
   if (isChatCollapsed) {
     return (
-      <aside className="flex w-10 shrink-0 flex-col items-center border-r border-black/[0.06] bg-[#F5F5F7]/80 py-3 transition-all duration-200">
+      <aside className="flex w-10 shrink-0 flex-col items-center border-r border-black/[0.08] bg-[#F5F5F7]/80 py-3 transition-all duration-200">
         <button
           onClick={toggleChat}
           className="flex h-8 w-8 items-center justify-center rounded-lg text-[#616161] hover:bg-[#0078D4]/10 hover:text-[#0078D4] transition-colors duration-200"
@@ -211,7 +211,7 @@ export function ChatPanel() {
   }
 
   return (
-    <aside className="flex w-[360px] shrink-0 flex-col border-r border-black/[0.06] bg-[#F5F5F7]/80 backdrop-blur-xl transition-all duration-200">
+    <aside className="flex w-[360px] shrink-0 flex-col border-r border-black/[0.08] bg-[#F5F5F7]/80 backdrop-blur-xl transition-all duration-200">
       <div className="flex items-center justify-between border-b border-black/[0.06] px-2 py-1.5">
         <TripSelector />
         <button

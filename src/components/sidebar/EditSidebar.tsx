@@ -23,13 +23,13 @@ export function EditSidebar() {
 
   return (
     <div
-      className={`flex h-full flex-col border-l border-black/[0.06] bg-white/90 backdrop-blur-xl transition-all duration-200 ${
+      className={`flex h-full flex-col border-l border-black/[0.08] bg-white/90 backdrop-blur-xl transition-all duration-200 ${
         isSidebarOpen && card ? "w-[340px]" : "w-0 overflow-hidden"
       }`}
     >
       {isSidebarOpen && card ? (
         <>
-          <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-3">
+          <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-3">
             <h3 className="text-sm font-semibold text-[#1D1D1F]">编辑行程</h3>
             <button
               onClick={closeSidebar}

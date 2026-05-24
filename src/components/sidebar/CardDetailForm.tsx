@@ -184,7 +184,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
           <input
             value={title}
             onChange={(e) => handleChange("title", e.target.value, setTitle)}
-            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+            className="w-full rounded-lg border border-black/[0.10] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="行程标题"
           />
         </div>
@@ -197,7 +197,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
             onChange={(e) =>
               handleChange("category", e.target.value as CardCategory, setCategory)
             }
-            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+            className="w-full rounded-lg border border-black/[0.10] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
           >
             {CATEGORY_OPTIONS.map((cat) => (
               <option key={cat} value={cat}>
@@ -215,7 +215,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
             onChange={(e) =>
               handleChange("dayIndex", Number(e.target.value), setDayIndex)
             }
-            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+            className="w-full rounded-lg border border-black/[0.10] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
           >
             {days.map((d) => (
               <option key={d} value={d}>
@@ -234,7 +234,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
               onChange={(e) =>
                 handleStartTimeChange(Number(e.target.value), startMinute)
               }
-              className="flex-1 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+              className="flex-1 rounded-lg border border-black/[0.10] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               {Array.from({ length: 25 }, (_, i) => i + 6).map((h) => (
                 <option key={h} value={h}>
@@ -248,7 +248,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
               onChange={(e) =>
                 handleStartTimeChange(startHour, Number(e.target.value))
               }
-              className="w-20 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+              className="w-20 rounded-lg border border-black/[0.10] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               <option value={0}>00</option>
               <option value={30}>30</option>
@@ -267,7 +267,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
               onChange={(e) =>
                 handleEndTimeChange(Number(e.target.value), endHour, endMinute)
               }
-              className="w-22 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-xs text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+              className="w-22 rounded-lg border border-black/[0.10] bg-white px-2 py-2 text-xs text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               {Array.from({ length: Math.max(endDayOffset + 2, 4) }, (_, i) => i).map((d) => (
                 <option key={d} value={d}>
@@ -280,7 +280,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
               onChange={(e) =>
                 handleEndTimeChange(endDayOffset, Number(e.target.value), endMinute)
               }
-              className="flex-1 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+              className="flex-1 rounded-lg border border-black/[0.10] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               {Array.from({ length: 24 }, (_, i) => i).map((h) => (
                 <option key={h} value={h}>
@@ -294,7 +294,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
               onChange={(e) =>
                 handleEndTimeChange(endDayOffset, endHour, Number(e.target.value))
               }
-              className="w-20 rounded-lg border border-black/[0.06] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+              className="w-20 rounded-lg border border-black/[0.10] bg-white px-2 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             >
               <option value={0}>00</option>
               <option value={30}>30</option>
@@ -329,7 +329,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
           <input
             value={location}
             onChange={(e) => handleChange("location", e.target.value, setLocation)}
-            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+            className="w-full rounded-lg border border-black/[0.10] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="地点名称"
           />
         </div>
@@ -344,7 +344,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
             onChange={(e) =>
               handleChange("cost", Math.max(0, Number(e.target.value)), setCost)
             }
-            className="w-full rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+            className="w-full rounded-lg border border-black/[0.10] bg-white px-3 py-2 text-sm text-[#1D1D1F] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="0"
           />
         </div>
@@ -356,7 +356,7 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
             value={description}
             onChange={(e) => handleChange("description", e.target.value, setDescription)}
             rows={3}
-            className="w-full resize-none rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+            className="w-full resize-none rounded-lg border border-black/[0.10] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="简短描述"
           />
         </div>
@@ -368,14 +368,14 @@ export function CardDetailForm({ card }: CardDetailFormProps) {
             value={notes}
             onChange={(e) => handleChange("notes", e.target.value, setNotes)}
             rows={2}
-            className="w-full resize-none rounded-lg border border-black/[0.06] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
+            className="w-full resize-none rounded-lg border border-black/[0.10] bg-white px-3 py-2 text-sm text-[#1D1D1F] placeholder-[#8E8E93] focus:border-[#0078D4]/40 focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10"
             placeholder="备注信息"
           />
         </div>
       </div>
 
       {/* Delete button */}
-      <div className="border-t border-black/[0.06] px-5 py-3">
+      <div className="border-t border-black/[0.10] px-5 py-3">
         <button
           onClick={handleDelete}
           className="w-full rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-100"

@@ -132,10 +132,10 @@ export function Toolbar() {
       <div className="flex items-center gap-0.5">
         <button
           onClick={handleAddCard}
-          className="mr-1 flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#0078D4] transition-colors hover:bg-[#0078D4]/8"
+          className="mr-1 flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-[#0078D4] transition-colors hover:bg-[#0078D4]/8"
           title="新建行程 (Ctrl+N)"
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
@@ -144,12 +144,12 @@ export function Toolbar() {
         {todayInRange && (
           <button
             onClick={requestScrollToToday}
-            className="mr-1 flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#0078D4] transition-colors hover:bg-[#0078D4]/8"
+            className="mr-1 flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-[#0078D4] transition-colors hover:bg-[#0078D4]/8"
             title="跳到今天"
           >
             <svg
-              width="13"
-              height="13"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -166,7 +166,7 @@ export function Toolbar() {
         <button
           onClick={handleSave}
           disabled={!destination}
-          className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+          className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
             saved
               ? "text-green-600 bg-green-50"
               : "text-[#616161] hover:bg-black/[0.06] hover:text-[#1D1D1F]"
@@ -177,14 +177,14 @@ export function Toolbar() {
         </button>
         <button
           onClick={undo}
-          className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#616161] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F]"
+          className="rounded-lg px-3 py-2 text-sm font-medium text-[#616161] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F]"
           title="Ctrl+Z"
         >
           撤销
         </button>
         <button
           onClick={redo}
-          className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#616161] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F]"
+          className="rounded-lg px-3 py-2 text-sm font-medium text-[#616161] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F]"
           title="Ctrl+Y"
         >
           重做

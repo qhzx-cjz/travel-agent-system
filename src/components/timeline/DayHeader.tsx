@@ -23,7 +23,7 @@ export const DayHeader = memo(function DayHeader({
 
   return (
     <div
-      className={`sticky top-0 z-10 flex h-12 items-center justify-between border-b border-black/[0.06] px-3 ${
+      className={`sticky top-0 z-10 flex h-12 items-center justify-between border-b border-black/[0.08] px-3 ${
         isToday ? "bg-[#0078D4]/6" : "bg-white/80 backdrop-blur-sm"
       }`}
     >
