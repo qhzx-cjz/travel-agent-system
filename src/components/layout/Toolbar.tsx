@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import dayjs from "dayjs";
 import { useSession, signOut } from "next-auth/react";
 import { useAppStore } from "@/lib/store";
+import { exportTripPDF } from "@/lib/utils/pdf";
 
 export function Toolbar() {
   const { data: session } = useSession();
@@ -83,6 +84,18 @@ export function Toolbar() {
     setSaved(true);
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => setSaved(false), 1500);
+  };
+
+  const [exporting, setExporting] = useState(false);
+
+  const handleExportPDF = async () => {
+    if (!destination || cards.length === 0) return;
+    setExporting(true);
+    try {
+      await exportTripPDF(tripTitle, destination, startDate, endDate, budget, cards);
+    } finally {
+      setExporting(false);
+    }
   };
 
   const todayInRange = (() => {
@@ -180,6 +193,19 @@ export function Toolbar() {
             title="Ctrl+Y"
           >
             重做
+          </button>
+          <button
+            onClick={handleExportPDF}
+            disabled={!destination || cards.length === 0 || exporting}
+            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-[#94a3b8] transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+            title="导出 PDF"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            {exporting ? "导出中..." : "导出"}
           </button>
         </div>
 
