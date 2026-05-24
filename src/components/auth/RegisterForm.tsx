@@ -42,16 +42,16 @@ export function RegisterForm({ onSwitchToLogin }: RegisterFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">{error}</div>}
+      {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">{error}</div>}
       <InputField label="邮箱" type="email" value={email} onChange={setEmail} placeholder="user@example.com" icon="mail" />
       <InputField label="密码" type="password" value={password} onChange={setPassword} placeholder="至少 8 位，含字母和数字" icon="lock" />
       <InputField label="确认密码" type="password" value={confirmPassword} onChange={setConfirmPassword} placeholder="再次输入密码" icon="lock" />
-      <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#0078D4] py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#106EBE] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
+      <button type="submit" disabled={loading} className="w-full rounded-lg bg-[#4f7cff] py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#3b6aee] hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
         {loading ? "注册中..." : "创建账号"}
       </button>
-      <p className="text-center text-sm text-[#616161]">
+      <p className="text-center text-sm text-[#64748b]">
         已有账号？{" "}
-        <button type="button" onClick={onSwitchToLogin} className="font-medium text-[#0078D4] underline underline-offset-2 transition-colors hover:text-[#106EBE]">去登录</button>
+        <button type="button" onClick={onSwitchToLogin} className="font-medium text-[#4f7cff] underline underline-offset-2 transition-colors hover:text-[#3b6aee]">去登录</button>
       </p>
     </form>
   );

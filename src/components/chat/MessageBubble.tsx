@@ -16,7 +16,7 @@ export function MessageBubble({ message, onRetry }: MessageBubbleProps) {
   if (isUser) {
     return (
       <div className="flex justify-end px-4">
-        <div className="max-w-[85%] rounded-2xl bg-[#0078D4] px-4 py-2.5 text-sm leading-relaxed text-white shadow-md">
+        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#4f7cff] px-4 py-2.5 text-sm leading-relaxed text-white shadow-sm">
           {message.content}
         </div>
       </div>
@@ -29,10 +29,10 @@ export function MessageBubble({ message, onRetry }: MessageBubbleProps) {
         <ParamCard params={message.metadata!.extractedParams as Record<string, unknown>} />
       )}
       <div
-        className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+        className={`max-w-[85%] rounded-2xl rounded-bl-md px-4 py-2.5 text-sm leading-relaxed ${
           isError
             ? "border border-red-200 bg-red-50 text-red-700"
-            : "bg-white/80 backdrop-blur-sm border border-black/[0.06] text-[#1D1D1F]"
+            : "bg-[#f1f5f9] text-[#1a1a2e]"
         }`}
       >
         {isError ? (
@@ -51,9 +51,9 @@ export function MessageBubble({ message, onRetry }: MessageBubbleProps) {
           message.content
         ) : (
           <span className="inline-flex items-center gap-1 px-1">
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0078D4]/40 [animation-delay:0ms]" />
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0078D4]/60 [animation-delay:150ms]" />
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0078D4]/80 [animation-delay:300ms]" />
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#4f7cff]/40 [animation-delay:0ms]" />
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#4f7cff]/60 [animation-delay:150ms]" />
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#4f7cff]/80 [animation-delay:300ms]" />
           </span>
         )}
       </div>

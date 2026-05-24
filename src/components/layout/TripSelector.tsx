@@ -29,14 +29,14 @@ export function TripSelector() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-[#0078D4]/8 rounded-md transition-colors"
+        className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-[#4f7cff]/6 rounded-md transition-colors"
       >
-        <div className="h-2 w-2 shrink-0 rounded-full bg-[#0078D4]" />
-        <span className="flex-1 font-semibold text-[#1D1D1F] truncate">
+        <div className="h-2 w-2 shrink-0 rounded-full bg-[#4f7cff]" />
+        <span className="flex-1 font-semibold text-[#1a1a2e] truncate">
           {displayTitle}
         </span>
         <svg
-          className={`h-3.5 w-3.5 shrink-0 text-[#8E8E93] transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 shrink-0 text-[#94a3b8] transition-transform ${open ? "rotate-180" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -46,10 +46,10 @@ export function TripSelector() {
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-xl border border-black/[0.06] bg-white/95 backdrop-blur-xl shadow-lg overflow-hidden">
+        <div className="absolute left-0 right-0 top-full z-50 mt-1 rounded-xl border border-[#e5e7eb] bg-white shadow-lg overflow-hidden">
           <div className="max-h-[280px] overflow-y-auto">
             {tripList.length === 0 && (
-              <div className="px-4 py-6 text-center text-xs text-[#8E8E93]">
+              <div className="px-4 py-6 text-center text-xs text-[#94a3b8]">
                 暂无保存的行程
               </div>
             )}
@@ -62,14 +62,14 @@ export function TripSelector() {
                   }
                   setOpen(false);
                 }}
-                className={`w-full px-4 py-3 text-left transition-colors hover:bg-[#0078D4]/6 ${
-                  t.id === tripId ? "bg-[#0078D4]/8" : ""
+                className={`w-full px-4 py-3 text-left transition-colors hover:bg-[#4f7cff]/5 ${
+                  t.id === tripId ? "bg-[#4f7cff]/8" : ""
                 }`}
               >
-                <div className="text-sm font-medium text-[#1D1D1F] truncate">
+                <div className="text-sm font-medium text-[#1a1a2e] truncate">
                   {t.title}
                 </div>
-                <div className="mt-0.5 text-xs text-[#8E8E93]">
+                <div className="mt-0.5 text-xs text-[#94a3b8]">
                   {t.destination} · {t.startDate} ~ {t.endDate}
                   {t.cardCount !== undefined && (
                     <span className="ml-2">({t.cardCount} 项)</span>
@@ -78,16 +78,16 @@ export function TripSelector() {
               </button>
             ))}
           </div>
-          <div className="border-t border-black/[0.06]">
+          <div className="border-t border-[#e5e7eb]">
             <button
               onClick={() => {
                 createNewTrip();
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-1.5 px-4 py-2.5 text-sm text-[#1D1D1F] hover:bg-[#0078D4]/6 transition-colors"
+              className="flex w-full items-center gap-1.5 px-4 py-2.5 text-sm text-[#1a1a2e] hover:bg-[#4f7cff]/5 transition-colors"
             >
               <svg
-                className="h-4 w-4 text-[#0078D4]"
+                className="h-4 w-4 text-[#4f7cff]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

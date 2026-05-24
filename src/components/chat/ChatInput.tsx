@@ -36,7 +36,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
   };
 
   return (
-    <div className="flex items-end gap-2 border-t border-black/[0.08] bg-white/70 backdrop-blur-xl p-4">
+    <div className="flex items-end gap-2 border-t border-[#e5e7eb] bg-white p-4">
       <textarea
         ref={textareaRef}
         value={input}
@@ -45,12 +45,12 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         placeholder="描述你的旅行需求..."
         rows={1}
         disabled={disabled}
-        className="flex-1 resize-none rounded-xl border border-black/[0.10] bg-[#F5F5F7]/80 px-4 py-2.5 text-sm text-[#1D1D1F] placeholder:text-[#8E8E93] transition-all focus:border-[#0078D4]/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0078D4]/10 disabled:opacity-50"
+        className="flex-1 resize-none rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-4 py-2.5 text-sm text-[#1a1a2e] placeholder:text-[#94a3b8] transition-all focus:border-[#4f7cff]/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#4f7cff]/10 disabled:opacity-50"
       />
       <button
         onClick={handleSend}
         disabled={disabled || !input.trim()}
-        className="shrink-0 rounded-xl bg-[#0078D4] p-2.5 text-white shadow-sm transition-all hover:bg-[#106EBE] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+        className="shrink-0 rounded-lg bg-[#4f7cff] p-2.5 text-white shadow-sm transition-all hover:bg-[#3b6aee] hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m22 2-7 20-4-9-9-4Z" />

@@ -28,28 +28,28 @@ export function CardTooltip({ card, rect, visible }: CardTooltipProps) {
 
   return (
     <div
-      className="pointer-events-none fixed z-[100] rounded-xl acrylic-card animate-scale-in px-3.5 py-2.5 text-xs"
+      className="pointer-events-none fixed z-[100] rounded-xl bg-white/95 border border-[#e5e7eb] shadow-lg animate-scale-in px-3.5 py-2.5 text-xs"
       style={{ left, top, width: tooltipWidth }}
     >
-      <div className="mb-1.5 font-semibold text-[#1D1D1F] truncate">
+      <div className="mb-1.5 font-semibold text-[#1a1a2e] truncate">
         {card.title}
       </div>
       <div className="space-y-0.5">
         <div className="flex justify-between">
-          <span className="text-[#8E8E93]">分类</span>
-          <span className="text-[#616161]">{CATEGORY_LABELS[card.category]}</span>
+          <span className="text-[#94a3b8]">分类</span>
+          <span className="text-[#64748b]">{CATEGORY_LABELS[card.category]}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#8E8E93]">时间</span>
-          <span className="text-[#616161] tabular-nums">{formatCardTimeLabel(card)}</span>
+          <span className="text-[#94a3b8]">时间</span>
+          <span className="text-[#64748b] tabular-nums">{formatCardTimeLabel(card)}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#8E8E93]">地点</span>
-          <span className="text-[#616161] truncate max-w-[120px]">{card.location || "—"}</span>
+          <span className="text-[#94a3b8]">地点</span>
+          <span className="text-[#64748b] truncate max-w-[120px]">{card.location || "—"}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#8E8E93]">花费</span>
-          <span className="text-[#616161]">{card.cost > 0 ? `¥${card.cost.toLocaleString()}` : "免费"}</span>
+          <span className="text-[#94a3b8]">花费</span>
+          <span className="text-[#64748b]">{card.cost > 0 ? `¥${card.cost.toLocaleString()}` : "免费"}</span>
         </div>
       </div>
     </div>

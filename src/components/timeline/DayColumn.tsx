@@ -115,7 +115,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
 
   return (
     <div
-      className="relative shrink-0 border-r border-black/[0.08]"
+      className="relative shrink-0 border-r border-[#e5e7eb]"
       style={{ width: columnWidth }}
     >
       <DayHeader
@@ -127,7 +127,7 @@ export const DayColumn = memo(function DayColumn({ dayIndex, date, isToday }: Da
       <div
         ref={setNodeRef}
         onDoubleClick={handleDoubleClick}
-        className={`relative transition-colors ${isOver ? "bg-[#0078D4]/5" : ""}`}
+        className={`relative transition-colors ${isOver ? "bg-[#4f7cff]/5" : ""}`}
         style={{ height: bodyHeight }}
       >
         <CurrentTimeLine date={date} />

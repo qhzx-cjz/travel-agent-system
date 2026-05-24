@@ -260,7 +260,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           isDragging
             ? "shadow-xl opacity-90"
             : isSelected
-              ? "ring-2 ring-[#0078D4] shadow-md"
+              ? "ring-2 ring-[#4f7cff] shadow-md"
               : "shadow-sm"
         }`}
       >
@@ -285,7 +285,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
                 onBlur={commitEdit}
                 onKeyDown={handleEditKeyDown}
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-1 w-full truncate rounded border-[#0078D4] bg-white px-1 text-sm font-semibold ${styles.text} outline-none focus-ring`}
+                className={`mt-1 w-full truncate rounded border-[#4f7cff] bg-white px-1 text-sm font-semibold ${styles.text} outline-none focus-ring`}
               />
             ) : (
               <div className={`mt-1 truncate text-sm font-semibold ${styles.text}`}>
@@ -293,7 +293,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
               </div>
             )}
             {card.location && (
-              <div className="truncate text-xs text-[#616161]">
+              <div className="truncate text-xs text-[#64748b]">
                 {card.location}
               </div>
             )}
@@ -321,7 +321,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
                 onBlur={commitEdit}
                 onKeyDown={handleEditKeyDown}
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-1 w-full truncate rounded border-[#0078D4] bg-white px-1 text-xs font-semibold ${styles.text} outline-none focus-ring`}
+                className={`mt-1 w-full truncate rounded border-[#4f7cff] bg-white px-1 text-xs font-semibold ${styles.text} outline-none focus-ring`}
               />
             ) : (
               <div className={`mt-1 truncate text-xs font-semibold ${styles.text}`}>
@@ -329,7 +329,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
               </div>
             )}
             {card.location && (
-              <div className="truncate text-[11px] text-[#616161]">
+              <div className="truncate text-[11px] text-[#64748b]">
                 {card.location}
               </div>
             )}
@@ -350,7 +350,7 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
                 onBlur={commitEdit}
                 onKeyDown={handleEditKeyDown}
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-0.5 w-full truncate rounded border-[#0078D4] bg-white px-1 text-xs font-semibold ${styles.text} outline-none focus-ring`}
+                className={`mt-0.5 w-full truncate rounded border-[#4f7cff] bg-white px-1 text-xs font-semibold ${styles.text} outline-none focus-ring`}
               />
             ) : (
               <div className={`mt-0.5 truncate text-xs font-semibold ${styles.text}`}>

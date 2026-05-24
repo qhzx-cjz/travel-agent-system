@@ -56,11 +56,11 @@ export function CardContextMenu({
     <div
       ref={ref}
       style={style}
-      className="w-44 rounded-xl acrylic-panel py-1 animate-scale-in"
+      className="w-44 rounded-xl bg-white border border-[#e5e7eb] shadow-xl py-1 animate-scale-in"
     >
       <button
         onClick={() => { onCopy(); onClose(); }}
-        className="flex w-full items-center gap-2 px-3 py-1.5 text-xs text-[#616161] transition-colors hover:bg-[#0078D4]/8"
+        className="flex w-full items-center gap-2 px-3 py-1.5 text-xs text-[#64748b] transition-colors hover:bg-[#f1f5f9]"
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="9" y="9" width="13" height="13" rx="2" />
@@ -69,25 +69,25 @@ export function CardContextMenu({
         复制卡片
       </button>
 
-      <div className="my-0.5 border-t border-black/[0.06]" />
+      <div className="my-0.5 border-t border-[#e5e7eb]" />
 
-      <div className="px-3 py-1 text-[10px] font-medium text-[#8E8E93]">更改分类</div>
+      <div className="px-3 py-1 text-[10px] font-medium text-[#94a3b8]">更改分类</div>
       {CATEGORY_OPTIONS.map((cat) => (
         <button
           key={cat}
           onClick={() => { onChangeCategory(cat); onClose(); }}
-          className={`flex w-full items-center gap-2 px-3 py-1.5 text-xs transition-colors hover:bg-[#0078D4]/8 ${
-            cat === card.category ? "font-semibold text-[#0078D4]" : "text-[#616161]"
+          className={`flex w-full items-center gap-2 px-3 py-1.5 text-xs transition-colors hover:bg-[#eef2ff] ${
+            cat === card.category ? "font-semibold text-[#4f7cff]" : "text-[#64748b]"
           }`}
         >
           <span className={`h-2 w-2 rounded-full ${
-            cat === card.category ? "bg-[#0078D4]" : "bg-[#E0E0E0]"
+            cat === card.category ? "bg-[#4f7cff]" : "bg-[#d1d5db]"
           }`} />
           {CATEGORY_LABELS[cat]}
         </button>
       ))}
 
-      <div className="my-0.5 border-t border-black/[0.06]" />
+      <div className="my-0.5 border-t border-[#e5e7eb]" />
 
       <button
         onClick={() => { onDelete(); onClose(); }}
