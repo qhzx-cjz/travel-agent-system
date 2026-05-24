@@ -230,10 +230,6 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           ? "border-r-2 border-dashed"
           : "border";
 
-  const dragTransform = transform
-    ? `translate3d(${transform.x}px, ${transform.y}px, 0)`
-    : undefined;
-
   return (
     <>
       <div
@@ -251,14 +247,13 @@ export const TravelCard = memo(function TravelCard({ card, segment, rowIndex }: 
           top,
           width,
           height,
-          transform: dragTransform,
+          willChange: isDragging ? "transform" : "auto",
           zIndex: isDragging ? 50 : isSelected ? 5 : undefined,
-          opacity: isDragging ? 0.85 : undefined,
           touchAction: "none",
         }}
         className={`group overflow-hidden rounded-lg ${styles.bg} ${styles.border} ${segmentBorders} card-lift backdrop-blur-sm cursor-grab active:cursor-grabbing ${
           isDragging
-            ? "shadow-xl opacity-90"
+            ? "opacity-30 shadow-none"
             : isSelected
               ? "ring-2 ring-[#4f7cff] shadow-md"
               : "shadow-sm"

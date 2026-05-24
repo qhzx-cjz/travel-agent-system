@@ -4,14 +4,17 @@ import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import dayjs from "dayjs";
 import {
   DndContext,
+  DragOverlay,
   PointerSensor,
   useSensor,
   useSensors,
   type DragEndEvent,
+  type DragStartEvent,
 } from "@dnd-kit/core";
 import { useAppStore } from "@/lib/store";
 import { useEscapeHandler } from "@/lib/hooks/useHotkeys";
 import { DAY_HOURS_VISIBLE } from "@/lib/types";
+import type { TravelCard } from "@/lib/types";
 import {
   clampMinutesInColumn,
   snapTo30Min,
@@ -37,6 +40,8 @@ export function TimelineView() {
   const scrollSignal = useAppStore((s) => s.scrollToTodaySignal);
   const isChatCollapsed = useAppStore((s) => s.isChatCollapsed);
   const isSidebarOpen = useAppStore((s) => s.isSidebarOpen);
+
+  const [activeCard, setActiveCard] = useState<TravelCard | null>(null);
 
   useEscapeHandler(10, () => {
     useAppStore.getState().closeSidebar();
@@ -83,6 +88,14 @@ export function TimelineView() {
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
   );
 
+  const handleDragStart = useCallback((event: DragStartEvent) => {
+    const cardId = (event.active.data.current as { cardId?: string })?.cardId;
+    if (cardId) {
+      const card = cards.find((c) => c.id === cardId);
+      if (card) setActiveCard(card);
+    }
+  }, [cards]);
+
   const handleDragEnd = useCallback((event: DragEndEvent) => {
     const data = event.active.data.current as
       | { cardId: string; originalDayIndex: number; originalStartMinutes: number }
@@ -109,6 +122,7 @@ export function TimelineView() {
     const newStartMinute = snapped % 60;
 
     moveCard(data.cardId, newDayIndex, newStartHour, newStartMinute);
+    setActiveCard(null);
   }, [moveCard]);
 
   // ResizeObserver for container width
@@ -147,7 +161,7 @@ export function TimelineView() {
 
   return (
     <TimelineContext.Provider value={{ columnWidth, hourWidth, cardTopOffset }}>
-      <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
+      <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
         <div
           ref={containerRef}
           className="flex flex-1 overflow-hidden bg-[#f7f8fa]"
@@ -173,7 +187,31 @@ export function TimelineView() {
             </div>
           )}
         </div>
+        <DragOverlay dropAnimation={null}>
+          {activeCard ? <DragOverlayCard card={activeCard} /> : null}
+        </DragOverlay>
       </DndContext>
     </TimelineContext.Provider>
+  );
+}
+
+function DragOverlayCard({ card }: { card: TravelCard }) {
+  const timeLabel = `${String(card.startHour).padStart(2, "0")}:${String(card.startMinute).padStart(2, "0")}`;
+  return (
+    <div
+      className="pointer-events-none flex h-[72px] items-center gap-3 overflow-hidden rounded-xl border border-white/20 bg-[#1a1a2e]/90 px-4 py-2 shadow-2xl backdrop-blur-md"
+      style={{ width: 240, minWidth: 240 }}
+    >
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#4f7cff]/20">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f7cff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </svg>
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-sm font-semibold text-white">{card.title}</div>
+        <div className="text-xs text-[#94a3b8]">{timeLabel} · {card.location || "未设置地点"}</div>
+      </div>
+    </div>
   );
 }
